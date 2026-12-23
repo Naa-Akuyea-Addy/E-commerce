@@ -1,10 +1,471 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>payouts</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusHub Admin — Payout Queue</title>
+<style>
+
+/* ===== Design Tokens ===== */
+:root{
+  --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --bg:#ffffff; --primary:#0b1220; --danger:#dc2626; --ok:#16a34a; --warn:#f59e0b; --info:#2563eb;
+  --radius:12px; --bg-page:#f8fafc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg-page);font-size:14px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ===== Hover-expand Admin Sidebar ===== */
+.app-layout{display:flex;min-height:100vh}
+.sidebar{width:64px;background:var(--primary);color:#fff;padding:24px 8px;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-x:hidden;overflow-y:auto;transition:width .25s ease,padding .25s ease;z-index:100}
+.sidebar:hover{width:240px;padding-left:16px;padding-right:16px}
+.sidebar-brand{font-size:18px;font-weight:700;margin-bottom:32px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;min-height:24px;white-space:nowrap}
+.sidebar:hover .sidebar-brand{justify-content:flex-start;padding:0 12px}
+.sidebar-brand .icon{font-size:18px;min-width:24px;text-align:center}
+.brand-text,.nav-text,.nav-badge,.nav-section-text{opacity:0;max-width:0;overflow:hidden;pointer-events:none;white-space:nowrap;transition:opacity .18s ease,max-width .25s ease}
+.sidebar:hover .brand-text,.sidebar:hover .nav-text,.sidebar:hover .nav-badge,.sidebar:hover .nav-section-text{opacity:1;max-width:180px;pointer-events:auto}
+.nav-section{height:0;padding:0;overflow:hidden;font-size:11px;text-transform:uppercase;color:#64748b;letter-spacing:.05em;white-space:nowrap;transition:height .2s ease,padding .2s ease}
+.sidebar:hover .nav-section{height:auto;padding:16px 12px 8px}
+.nav-link{display:flex;align-items:center;justify-content:center;gap:0;padding:10px 8px;border-radius:8px;color:#94a3b8;font-size:13.5px;font-weight:500;margin-bottom:2px;cursor:pointer;transition:background .15s,color .15s,gap .2s,padding .2s;white-space:nowrap;min-height:40px}
+.sidebar:hover .nav-link{justify-content:flex-start;gap:12px;padding:10px 12px}
+.sidebar:hover .logout-link{margin-top:auto}
+.nav-link:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav-link.active{background:rgba(255,255,255,.1);color:#fff}
+.nav-link .icon{font-size:16px;min-width:20px;text-align:center;flex:none}
+.nav-link .nav-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:11px;padding:2px 7px;border-radius:99px;font-weight:600}
+.main{margin-left:64px;flex:1;display:flex;flex-direction:column;min-width:0;transition:margin-left .25s ease}
+.sidebar:hover~.main{margin-left:240px}
+
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 32px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.topbar-search{padding:10px 14px;border:1px solid var(--line);border-radius:99px;width:320px;font-size:13px}
+.admin-profile{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500}
+.admin-avatar{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+
+.content{padding:32px;flex:1}
+
+/* ===== Professional Payouts Page Styles ===== */
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px}
+.page-header h1{font-size:24px;font-weight:600;letter-spacing:-0.02em}
+
+/* Stats Grid */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:.15s}
+.stat-card:hover{border-color:#cbd5e1;box-shadow:0 4px 12px rgba(0,0,0,.03)}
+.stat-card .label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.stat-card .value{font-size:22px;font-weight:600;margin-top:8px;letter-spacing:-0.02em}
+.stat-card .meta{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* Cards & Tables */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:24px}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.card-header h3{font-size:15px;font-weight:600}
+.card-body{padding:20px}
+
+.table-container{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+/* GLOSSY BLACK HEADERS */
+th{
+  text-align:left;
+  padding:14px 20px;
+  font-size:11px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  border-bottom: 2px solid #020617;
+}
+td{padding:16px 20px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:middle;color:#334155}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f8fafc;transition:background .15s}
+
+/* Status Pills */
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:500}
+.status-pill.ok{background:#f0fdf4;color:#166534}
+.status-pill.warn{background:#fffbeb;color:#92400e}
+.status-pill.danger{background:#fef2f2;color:#991b1b}
+.status-pill.muted{background:#f1f5f9;color:#475569}
+.status-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Buttons */
+.btn{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover{background:#f8fafc}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:#1e293b}
+
+/* ===== Dropdown Menu Styles ===== */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-btn { 
+  background: none; 
+  border: none; 
+  cursor: pointer; 
+  padding: 6px; 
+  border-radius: 6px; 
+  color: var(--muted); 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  transition: all .15s;
+}
+.dropdown-btn:hover { background: #f1f5f9; color: var(--ink); }
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  min-width: 160px;
+  z-index: 50;
+  padding: 4px 0;
+  margin-top: 4px;
+}
+.dropdown-menu.show { display: block; }
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.dropdown-item:hover { background: #f8fafc; }
+.dropdown-item.danger { color: var(--danger); }
+.dropdown-item.danger:hover { background: #fef2f2; }
+
+.text-muted{color:var(--muted)}
+.text-sm{font-size:12px}
+
+</style>
 </head>
 <body>
+<div class="page active"><div class="app-layout">
+  
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+  <div class="sidebar-brand"><span class="icon">🎓</span><span class="brand-text">CampusHub</span></div>
+  <div class="nav-section"><span class="nav-section-text">Overview</span></div>
+  <a href="dashboard.html" class="nav-link"><span class="icon">📊</span><span class="nav-text">Dashboard</span></a>
+  <div class="nav-section"><span class="nav-section-text">Operations</span></div>
+  <a href="orders.html" class="nav-link"><span class="icon">📦</span><span class="nav-text">Orders</span></a>
+  <a href="payouts.html" class="nav-link active"><span class="icon">💰</span><span class="nav-text">Payouts</span><span class="nav-badge">4</span></a>
+  <a href="disputes.html" class="nav-link"><span class="icon">⚖️</span><span class="nav-text">Disputes</span><span class="nav-badge">2</span></a>
+  <a href="ledger.html" class="nav-link"><span class="icon">📒</span><span class="nav-text">Ledger</span></a>
+  <div class="nav-section"><span class="nav-section-text">Users</span></div>
+  <a href="users.html" class="nav-link"><span class="icon">👥</span><span class="nav-text">Users</span></a>
+  <a href="verification.html" class="nav-link"><span class="icon">✅</span><span class="nav-text">Verification</span><span class="nav-badge">3</span></a>
+  <div class="nav-section"><span class="nav-section-text">Trust & Safety</span></div>
+  <a href="fraud.html" class="nav-link"><span class="icon">🚨</span><span class="nav-text">Fraud & Abuse</span></a>
+  <a href="support.html" class="nav-link"><span class="icon">💬</span><span class="nav-text">Support Inbox</span></a>
+  <div class="nav-section"><span class="nav-section-text">Growth</span></div>
+  <a href="config.html" class="nav-link"><span class="icon">⚙️</span><span class="nav-text">Configuration</span></a>
+  <a href="growth.html" class="nav-link"><span class="icon">📈</span><span class="nav-text">Promotions</span></a>
+  <a href="reports.html" class="nav-link"><span class="icon">📑</span><span class="nav-text">Reports</span></a>
+  <div class="nav-section"><span class="nav-section-text">System</span></div>
+  <a href="team.html" class="nav-link"><span class="icon">👨‍💼</span><span class="nav-text">Team & Audit</span></a>
+  <a href="login.html" class="nav-link logout-link"><span class="icon">🚪</span><span class="nav-text">Logout</span></a>
+</aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="topbar">
+      <input class="topbar-search" placeholder="Search orders, users, payouts...">
+      <div class="admin-profile">
+        <div>Super Admin</div>
+        <div class="admin-avatar">SA</div>
+      </div>
+    </div>
+
+    <div class="content">
+      
+      <!-- Header -->
+      <div class="page-header">
+        <div>
+          <h1>Payouts</h1>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Upload MoMo Statement
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Process Batch (4)
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="label">Pending Payouts</div>
+          <div class="value" style="color:var(--warn)">GHS 3,200</div>
+          <div class="meta">4 requests</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Paid This Week</div>
+          <div class="value" style="color:var(--ok)">GHS 18,200</div>
+          <div class="meta">142 transactions</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Failed / Retry</div>
+          <div class="value" style="color:var(--danger)">GHS 890</div>
+          <div class="meta">1 transaction</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Unreconciled</div>
+          <div class="value">GHS 300</div>
+          <div class="meta">1 payout missing MoMo ref</div>
+        </div>
+      </div>
+
+      <!-- Pending Payouts Table -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Ref</th>
+              <th>User</th>
+              <th>Role</th>
+              <th>Amount</th>
+              <th>MoMo Number</th>
+              <th>Orders Covered</th>
+              <th>Status</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PO-0412</strong></td>
+              <td>
+                <div style="font-weight:500">Kwame Asante</div>
+                <div class="text-muted text-sm">Asante Electronics</div>
+              </td>
+              <td>Supplier</td>
+              <td style="font-weight:600">GHS 2,450.00</td>
+              <td class="text-muted">024 ••• 4567</td>
+              <td>12 orders</td>
+              <td><span class="status-pill warn"><span class="status-dot"></span>Pending</span></td>
+              <td style="text-align:right">
+                <div class="dropdown">
+                  <button type="button" class="dropdown-btn" aria-label="Actions for PO-0412" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown(this)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                  </button>
+                  <div class="dropdown-menu">
+                    <button class="dropdown-item">Mark as paid</button>
+                    <button class="dropdown-item">View Details</button>
+                    <button class="dropdown-item danger">Hold Payout</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>PO-0411</strong></td>
+              <td>
+                <div style="font-weight:500">Ama Mensah</div>
+                <div class="text-muted text-sm">Ama's Shop</div>
+              </td>
+              <td>Retailer</td>
+              <td style="font-weight:600">GHS 147.80</td>
+              <td class="text-muted">055 ••• 1234</td>
+              <td>15 orders</td>
+              <td><span class="status-pill warn"><span class="status-dot"></span>Pending</span></td>
+              <td style="text-align:right">
+                <div class="dropdown">
+                  <button type="button" class="dropdown-btn" aria-label="Actions for PO-0411" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown(this)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                  </button>
+                  <div class="dropdown-menu">
+                    <button class="dropdown-item">Mark as paid</button>
+                    <button class="dropdown-item">View Details</button>
+                    <button class="dropdown-item danger">Hold Payout</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>PO-0410</strong></td>
+              <td>
+                <div style="font-weight:500">Kofi Mensah</div>
+                <div class="text-muted text-sm">Kofi Resells</div>
+              </td>
+              <td>Retailer</td>
+              <td style="font-weight:600">GHS 320.00</td>
+              <td class="text-muted">020 ••• 9988</td>
+              <td>8 orders</td>
+              <td><span class="status-pill ok"><span class="status-dot"></span>Paid</span></td>
+              <td style="text-align:right">
+                <div class="dropdown">
+                  <button type="button" class="dropdown-btn" aria-label="Actions for PO-0410" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown(this)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                  </button>
+                  <div class="dropdown-menu">
+                    <button class="dropdown-item">View Receipt</button>
+                    <button class="dropdown-item">Download Receipt</button>
+                    <button class="dropdown-item">View Details</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>PO-0409</strong></td>
+              <td>
+                <div style="font-weight:500">Yaw Boateng</div>
+                <div class="text-muted text-sm">Campus Tech Hub</div>
+              </td>
+              <td>Supplier</td>
+              <td style="font-weight:600">GHS 890.00</td>
+              <td class="text-muted">027 ••• 1122</td>
+              <td>6 orders</td>
+              <td><span class="status-pill danger"><span class="status-dot"></span>Failed</span></td>
+              <td style="text-align:right">
+                <div class="dropdown">
+                  <button type="button" class="dropdown-btn" aria-label="Actions for PO-0409" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown(this)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                  </button>
+                  <div class="dropdown-menu">
+                    <button class="dropdown-item">Retry Transfer</button>
+                    <button class="dropdown-item">View Details</button>
+                    <button class="dropdown-item danger">Cancel Payout</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Reconciliation Section -->
+      <div style="margin-top: 32px;">
+        <div class="card-header" style="background: #fff; border: 1px solid var(--line); border-bottom: none; border-radius: var(--radius) var(--radius) 0 0;">
+          <h3>Manual Payout Reconciliation</h3>
+          <button class="btn btn-sm">Upload Statement CSV</button>
+        </div>
+        <div class="table-container" style="border-radius: 0 0 var(--radius) var(--radius); border-top: none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform Ref</th>
+                <th>User</th>
+                <th>Amount</th>
+                <th>MoMo Ref (Statement)</th>
+                <th>Match Status</th>
+                <th style="text-align:right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PO-0412</strong></td>
+                <td>Kwame Asante</td>
+                <td style="font-weight:600">GHS 2,450.00</td>
+                <td class="text-muted" style="font-family:monospace">MP240612.1432.A44120</td>
+                <td><span class="status-pill ok"><span class="status-dot"></span>Matched</span></td>
+                <td style="text-align:right">
+                  <div class="dropdown">
+                    <button type="button" class="dropdown-btn" aria-label="Actions for PO-0412" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown(this)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button class="dropdown-item">View Details</button>
+                      <button class="dropdown-item">Download Receipt</button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>PO-0411</strong></td>
+                <td>Ama Mensah</td>
+                <td style="font-weight:600">GHS 147.80</td>
+                <td style="color:var(--danger); font-weight:500">— No ref found —</td>
+                <td><span class="status-pill danger"><span class="status-dot"></span>Missing</span></td>
+                <td style="text-align:right">
+                  <div class="dropdown">
+                    <button type="button" class="dropdown-btn" aria-label="Actions for PO-0411" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown(this)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button class="dropdown-item">Add Ref & Confirm</button>
+                      <button class="dropdown-item">View Details</button>
+                      <button class="dropdown-item danger">Flag for Review</button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>PO-0410</strong></td>
+                <td>Kofi Mensah</td>
+                <td style="font-weight:600">GHS 320.00</td>
+                <td class="text-muted" style="font-family:monospace">MP240611.0900.A44119</td>
+                <td><span class="status-pill ok"><span class="status-dot"></span>Matched</span></td>
+                <td style="text-align:right">
+                  <div class="dropdown">
+                    <button type="button" class="dropdown-btn" aria-label="Actions for PO-0410" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown(this)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button class="dropdown-item">View Details</button>
+                      <button class="dropdown-item">Download Receipt</button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    
+  </div>
+</div></div></div>
+<script>
+function toggleDropdown(button) {
+  const menu = button.nextElementSibling;
+  const willOpen = !menu.classList.contains('show');
+  document.querySelectorAll('.dropdown-menu.show').forEach((openMenu) => {
+    openMenu.classList.remove('show');
+    openMenu.previousElementSibling.setAttribute('aria-expanded', 'false');
+  });
+  if (willOpen) {
+    menu.classList.add('show');
+    button.setAttribute('aria-expanded', 'true');
+  }
+}
+document.addEventListener('click', (event) => {
+  const item = event.target.closest('.dropdown-item');
+  if (item && item.textContent.trim() === 'Mark as paid') {
+    const status = item.closest('tr')?.querySelector('.status-pill');
+    if (status) {
+      status.className = 'status-pill ok';
+      status.innerHTML = '<span class="status-dot"></span>Paid';
+    }
+    const menu = item.closest('.dropdown-menu');
+    menu?.classList.remove('show');
+    menu?.previousElementSibling?.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  if (event.target.closest('.dropdown')) return;
+  document.querySelectorAll('.dropdown-menu.show').forEach((menu) => {
+    menu.classList.remove('show');
+    menu.previousElementSibling.setAttribute('aria-expanded', 'false');
+  });
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const openMenu = document.querySelector('.dropdown-menu.show');
+  if (!openMenu) return;
+  const trigger = openMenu.previousElementSibling;
+  openMenu.classList.remove('show');
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.focus();
+});
+</script>
 </body>
 </html>

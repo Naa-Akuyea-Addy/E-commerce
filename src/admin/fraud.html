@@ -1,10 +1,25 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>fraud</title>
-</head>
-<body>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fraud and Content Review — CampusHub Admin</title><link rel="stylesheet" href="admin-shared.css"></head><body><div class="app-layout"><aside class="sidebar">
+  <div class="sidebar-brand"><span class="icon">🎓</span><span class="brand-text">CampusHub</span></div>
+  <div class="nav-section"><span class="nav-section-text">Overview</span></div>
+  <a href="dashboard.html" class="nav-link"><span class="icon">📊</span><span class="nav-text">Dashboard</span></a>
+  <div class="nav-section"><span class="nav-section-text">Operations</span></div>
+  <a href="orders.html" class="nav-link"><span class="icon">📦</span><span class="nav-text">Orders</span></a>
+  <a href="payouts.html" class="nav-link"><span class="icon">💰</span><span class="nav-text">Payouts</span><span class="nav-badge">4</span></a>
+  <a href="disputes.html" class="nav-link"><span class="icon">⚖️</span><span class="nav-text">Disputes</span><span class="nav-badge">2</span></a>
+  <a href="ledger.html" class="nav-link"><span class="icon">📒</span><span class="nav-text">Ledger</span></a>
+  <div class="nav-section"><span class="nav-section-text">Users</span></div>
+  <a href="users.html" class="nav-link"><span class="icon">👥</span><span class="nav-text">Users</span></a>
+  <a href="verification.html" class="nav-link"><span class="icon">✅</span><span class="nav-text">Verification</span><span class="nav-badge">3</span></a>
+  <div class="nav-section"><span class="nav-section-text">Trust & Safety</span></div>
+  <a href="fraud.html" class="nav-link active" aria-current="page"><span class="icon">🚨</span><span class="nav-text">Fraud & Abuse</span></a>
+  <a href="support.html" class="nav-link"><span class="icon">💬</span><span class="nav-text">Support Inbox</span></a>
+  <div class="nav-section"><span class="nav-section-text">Growth</span></div>
+  <a href="config.html" class="nav-link"><span class="icon">⚙️</span><span class="nav-text">Configuration</span></a>
+  <a href="growth.html" class="nav-link"><span class="icon">📈</span><span class="nav-text">Promotions</span></a>
+  <a href="reports.html" class="nav-link"><span class="icon">📑</span><span class="nav-text">Reports</span></a>
+  <div class="nav-section"><span class="nav-section-text">System</span></div>
+  <a href="team.html" class="nav-link"><span class="icon">👨‍💼</span><span class="nav-text">Team & Audit</span></a>
+  <a href="login.html" class="nav-link logout-link"><span class="icon">🚪</span><span class="nav-text">Logout</span></a>
+</aside><main class="main"><header class="topbar"><div class="crumb">CampusHub <span>/</span> Admin</div><div class="topbar-right"><label class="global-search"><span>⌕</span><input type="search" placeholder="Search admin console" aria-label="Search admin console"></label><div class="profile-chip"><span class="profile-avatar">SA</span><span>Super Admin</span></div></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Admin workspace</div><h1>Fraud and Content Review</h1><p>Surface suspicious account activity and review flagged listings, reviews and messages.</p></div></div>
+<div class="grid metrics"><article class="metric"><div class="metric-label">Open flags</div><div class="metric-value">4</div><div class="metric-note">Rule-based alerts</div></article><article class="metric"><div class="metric-label">High risk</div><div class="metric-value">1</div><div class="metric-note">Payout held for review</div></article><article class="metric"><div class="metric-label">Content reports</div><div class="metric-value">2</div><div class="metric-note">Listing and review</div></article><article class="metric"><div class="metric-label">Resolved this week</div><div class="metric-value">6</div><div class="metric-note">By admin review</div></article></div><section class="panel"><div class="panel-head"><div><h2>Account risk flags</h2><p>Rule-based signals; review context before taking action</p></div><select class="control" style="width:auto"><option>All risk levels</option><option>High</option><option>Medium</option></select></div><div class="table-wrap"><table><thead><tr><th>Flagged</th><th>Account</th><th>Role</th><th>Signal</th><th>Risk</th><th>Review</th></tr></thead><tbody><tr><td>2 hours ago</td><td><div class="cell-title">Best Price GH</div><div class="cell-sub">SUP-0184 · New account</div></td><td>Supplier</td><td>GHS 50,000 payout request 2 hours after signup</td><td><span class="status danger">High</span></td><td><div class="heading-actions"><button class="btn btn-sm" data-toast="Account review opened">Review</button><button class="btn btn-sm btn-danger" data-toast="Account suspension confirmation opened">Suspend</button></div></td></tr><tr><td>5 hours ago</td><td><div class="cell-title">Akua B.</div><div class="cell-sub">BUY-0882</div></td><td>Buyer</td><td>8 disputes in 30 days</td><td><span class="status warn">Medium</span></td><td><button class="btn btn-sm" data-toast="Dispute history opened">Review</button></td></tr><tr><td>1 day ago</td><td><div class="cell-title">Kojo</div><div class="cell-sub">BUY-0710</div></td><td>Buyer</td><td>5 five-star reviews posted in 10 minutes</td><td><span class="status warn">Medium</span></td><td><button class="btn btn-sm" data-toast="Review activity opened">Review</button></td></tr><tr><td>Yesterday</td><td><div class="cell-title">Shared campus device</div><div class="cell-sub">Multiple buyer and retailer accounts</div></td><td>Mixed</td><td>Unusual order velocity from the same device</td><td><span class="status warn">Medium</span></td><td><button class="btn btn-sm" data-toast="Device activity review opened">Review</button></td></tr></tbody></table></div></section><section class="panel"><div class="panel-head"><div><h2>Flagged content</h2><p>Product listings, reviews and messages reported for moderation</p></div></div><div class="table-wrap"><table><thead><tr><th>Type</th><th>Content</th><th>Reported by</th><th>Reason</th><th>Received</th><th>Decision</th></tr></thead><tbody><tr><td><span class="chip blue">Review</span></td><td>“Fake Apple charger — stopped working...”</td><td>Buyer · #882</td><td>Suspected counterfeit</td><td>Today · 8:20 AM</td><td><button class="btn btn-sm" data-toast="Review investigation opened">Investigate</button> <button class="btn btn-sm btn-danger" data-toast="Review removal confirmed in this demo">Remove</button></td></tr><tr><td><span class="chip red">Product</span></td><td>“University Degree Certificate”</td><td>Automated rule</td><td>Prohibited item</td><td>Yesterday</td><td><button class="btn btn-sm" data-toast="Listing rejected in this demo">Reject listing</button></td></tr></tbody></table></div></section>
+</div></main></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="admin-shared.js"></script></body></html>

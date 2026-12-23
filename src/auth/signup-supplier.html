@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusHub Supplier Wizard</title>
+<link rel="stylesheet" href="auth-background.css">
+<style>
+  body{margin:0;min-height:100vh;background:#f4f6f9;font-family:Inter,system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:24px}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     WIZARD — fully scoped under .ch-wz
+     ============================================================ -->
+<div class="ch-wz" id="ch-wz" data-step="0" data-view="form">
+
+  <style>
+    .ch-wz{
+      --ink:#011b33;--ink-2:#3b4b5b;--ink-3:#6b7c8f;
+      --line:#e3e8ee;--line-strong:#cfd7e0;
+      --surface:#fff;--surface-2:#f7f9fb;--surface-3:#eef2f6;
+      --blue:#0ba4db;--blue-dark:#0990c2;--blue-50:#e9f7fd;--blue-100:#cdeefa;
+      --ok:#0f9d58;--ok-50:#e8f6ee;--ok-200:#b8e3c9;--ok-dark:#0b6b3f;
+      --warn:#b25e09;--warn-50:#fff6e8;--warn-200:#fde68a;
+      --err:#d92d20;--err-50:#fef2f1;--err-200:#f3c6c2;
+      --radius:10px;--radius-lg:16px;--radius-full:999px;
+      --shadow-sm:0 1px 2px rgba(1,27,51,.04);
+      --shadow-md:0 6px 18px rgba(1,27,51,.10);
+      --shadow-lg:0 24px 60px rgba(1,27,51,.18);
+      --font:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+      --ease:cubic-bezier(.16,1,.3,1);
+      width:560px;max-width:100%;
+      font-family:var(--font);font-size:14px;line-height:1.55;color:var(--ink);
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);
+      display:flex;flex-direction:column;overflow:hidden;
+      position:relative;z-index:2;pointer-events:auto;
+    }
+    .ch-wz *,.ch-wz *::before,.ch-wz *::after{box-sizing:border-box;margin:0;padding:0}
+    .ch-wz button,.ch-wz input,.ch-wz select,.ch-wz textarea{font:inherit;color:inherit}
+    .ch-wz button{cursor:pointer;background:none;border:none}
+    .ch-wz img,.ch-wz svg{display:block;max-width:100%}
+    .ch-wz h1,.ch-wz h2,.ch-wz h3{font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+    .ch-wz :focus{outline:none}
+    .ch-wz :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+    .ch-wz .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .ch-wz [hidden]{display:none!important}
+
+    /* ============ TOP BAR ============ */
+    .ch-top{
+      display:flex;align-items:center;gap:10px;
+      padding:14px 20px;border-bottom:1px solid var(--line);flex-shrink:0;
+    }
+    .ch-top__brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink)}
+    .ch-top__logo{width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+    .ch-top__spacer{flex:1}
+    .ch-top__save{font-size:11.5px;color:var(--ink-3);display:flex;align-items:center;gap:5px;transition:opacity .2s}
+    .ch-top__save svg{width:12px;height:12px;color:var(--ok)}
+    .ch-top__count{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-left:8px}
+    .ch-top__count strong{color:var(--ink);font-weight:600}
+    .ch-top__exit{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink-3);margin-left:4px}
+    .ch-top__exit:hover{background:var(--err-50);color:var(--err)}
+    .ch-top__exit svg{width:15px;height:15px}
+
+    /* ============ STEP DOTS ============ */
+    .ch-dots-wrap{padding:18px 20px 0;flex-shrink:0}
+    .ch-dots{display:flex;align-items:center;justify-content:center;gap:0}
+    .ch-dot{
+      display:flex;align-items:center;justify-content:center;
+      width:28px;height:28px;border-radius:50%;
+      font-size:11px;font-weight:700;color:var(--ink-3);
+      background:var(--surface-3);border:1.5px solid transparent;
+      transition:all .2s var(--ease);flex-shrink:0;position:relative;z-index:1;
+    }
+    .ch-dot[data-state="active"]{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-50)}
+    .ch-dot[data-state="done"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+    .ch-dot[data-state="error"]{background:var(--err-50);color:var(--err);border-color:var(--err-200)}
+    .ch-dot[data-state="done"] .ch-dot__num{display:none}
+    .ch-dot[data-state="done"] svg{display:block}
+    .ch-dot svg{display:none;width:13px;height:13px}
+    .ch-line{flex:1;height:2px;background:var(--surface-3);max-width:52px;transition:background .25s var(--ease)}
+    .ch-line[data-done="true"]{background:var(--ok)}
+
+    /* ============ BODY ============ */
+    .ch-body{padding:28px 44px 8px;position:relative;min-height:300px;display:flex;flex-direction:column;justify-content:center}
+    @media(max-width:560px){.ch-body{padding:24px 22px 8px}}
+
+    .ch-panel{display:none;animation:ch-slide .28s var(--ease)}
+    .ch-panel[data-active="true"]{display:block}
+    .ch-panel[data-dir="back"]{animation-name:ch-slide-back}
+    @keyframes ch-slide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+    @keyframes ch-slide-back{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.ch-panel{animation:none}}
+
+    .ch-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:8px}
+    .ch-q{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+    .ch-hint{font-size:13px;color:var(--ink-3);line-height:1.5;margin-bottom:20px;max-width:440px}
+
+    /* ============ FIELDS ============ */
+    .ch-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .ch-field:last-child{margin-bottom:0}
+    .ch-field__label{font-size:12px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:4px}
+    .ch-field__label .req{color:var(--blue);font-weight:700}
+    .ch-field__label .opt{color:var(--ink-3);font-weight:400;font-size:11px}
+    .ch-field__hint{font-size:11.5px;color:var(--ink-3);line-height:1.4}
+    .ch-field__error{font-size:12px;color:var(--err);font-weight:500;display:none;align-items:center;gap:5px;margin-top:2px}
+    .ch-field__error svg{width:13px;height:13px;flex-shrink:0}
+    .ch-field[data-invalid="true"] .ch-field__error{display:flex}
+    .ch-field[data-invalid="true"] .ch-input,
+    .ch-field[data-invalid="true"] .ch-textarea,
+    .ch-field[data-invalid="true"] .ch-select{border-color:var(--err);background:var(--err-50)}
+
+    .ch-input{
+      width:100%;height:50px;padding:0 16px;font-size:15px;font-weight:500;
+      background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;
+      color:var(--ink);transition:border-color .14s,box-shadow .14s;
+    }
+    .ch-input:hover{border-color:#b9c4d0}
+    .ch-input:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-50)}
+    .ch-input::placeholder{color:#a3b0bd;font-weight:400}
+    .ch-input[readonly]{background:var(--surface-2);color:var(--ink-2)}
+
+    .ch-textarea{
+      width:100%;min-height:96px;padding:14px 16px;font-size:14.5px;font-weight:400;line-height:1.5;
+      background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;
+      color:var(--ink);resize:vertical;transition:border-color .14s,box-shadow .14s;
+    }
+    .ch-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-50)}
+    .ch-textarea::placeholder{color:#a3b0bd}
+
+    .ch-input-wrap{display:flex;align-items:stretch}
+    .ch-prefix{display:grid;place-items:center;padding:0 14px;background:var(--surface-3);border:1.5px solid var(--line-strong);border-right:none;border-radius:12px 0 0 12px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+    .ch-input-wrap .ch-input{border-radius:0 12px 12px 0}
+    .ch-suffix{display:grid;place-items:center;padding:0 14px;background:var(--surface-3);border:1.5px solid var(--line-strong);border-left:none;border-radius:0 12px 12px 0;font-size:11.5px;font-weight:600;color:var(--ink-3)}
+
+    .ch-select{
+      width:100%;height:50px;padding:0 42px 0 16px;font-size:15px;font-weight:500;
+      background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;
+      color:var(--ink);appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7c8f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 14px center;background-size:16px;
+      transition:border-color .14s,box-shadow .14s;
+    }
+    .ch-select:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-50)}
+
+    .ch-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:480px){.ch-pair{grid-template-columns:1fr}}
+
+    /* ============ CHOICE CARDS ============ */
+    .ch-choices{display:grid;gap:10px}
+    .ch-choice{
+      position:relative;display:flex;align-items:center;gap:12px;
+      padding:15px 16px;border:1.5px solid var(--line);border-radius:12px;
+      background:var(--surface);cursor:pointer;transition:border-color .14s,background .14s;
+    }
+    .ch-choice:hover{border-color:var(--line-strong);background:var(--surface-2)}
+    .ch-choice input{position:absolute;opacity:0;pointer-events:none}
+    .ch-choice__icon{width:38px;height:38px;border-radius:10px;background:var(--surface-3);display:grid;place-items:center;flex-shrink:0;color:var(--ink-2);transition:background .14s,color .14s}
+    .ch-choice__icon svg{width:18px;height:18px}
+    .ch-choice__body{flex:1;min-width:0}
+    .ch-choice__title{font-size:14px;font-weight:600;color:var(--ink)}
+    .ch-choice__desc{font-size:12px;color:var(--ink-3);line-height:1.4;margin-top:1px}
+    .ch-choice__check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-strong);flex-shrink:0;display:grid;place-items:center;transition:all .14s}
+    .ch-choice__check svg{width:12px;height:12px;color:#fff;opacity:0;transform:scale(.5);transition:all .16s var(--ease)}
+    .ch-choice:has(input:checked){border-color:var(--blue);background:var(--blue-50)}
+    .ch-choice:has(input:checked) .ch-choice__icon{background:var(--blue);color:#fff}
+    .ch-choice:has(input:checked) .ch-choice__check{background:var(--blue);border-color:var(--blue)}
+    .ch-choice:has(input:checked) .ch-choice__check svg{opacity:1;transform:scale(1)}
+    .ch-choice:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+
+    /* ============ OTP ============ */
+    .ch-otp{display:flex;gap:8px;justify-content:flex-start;margin:4px 0 12px}
+    .ch-otp__input{width:48px;height:56px;text-align:center;font-size:20px;font-weight:700;font-family:var(--mono);border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);transition:border-color .14s,box-shadow .14s}
+    .ch-otp__input:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-50)}
+    .ch-otp__input[data-filled="true"]{border-color:var(--blue);background:var(--blue-50)}
+    @media(max-width:480px){.ch-otp__input{width:40px;height:48px;font-size:17px}}
+
+    /* ============ IMAGE UPLOADER ============ */
+    .ch-drop{
+      border:2px dashed var(--line-strong);border-radius:12px;padding:24px 20px;
+      text-align:center;background:var(--surface-2);cursor:pointer;
+      transition:border-color .14s,background .14s;
+    }
+    .ch-drop:hover,.ch-drop[data-drag="true"]{border-color:var(--blue);background:var(--blue-50)}
+    .ch-drop:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-50)}
+    .ch-drop svg{width:28px;height:28px;color:var(--ink-3);margin:0 auto 10px}
+    .ch-drop__title{font-size:14px;font-weight:600;margin-bottom:3px}
+    .ch-drop__hint{font-size:12px;color:var(--ink-3)}
+    .ch-drop__preview{display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+    .ch-drop__thumb{position:relative;width:64px;height:64px;border-radius:9px;background:var(--surface-3);overflow:hidden;border:1px solid var(--line)}
+    .ch-drop__thumb img{width:100%;height:100%;object-fit:cover}
+    .ch-drop__thumb-remove{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:rgba(1,27,51,.7);color:#fff;display:grid;place-items:center;z-index:2}
+    .ch-drop__thumb-remove svg{width:10px;height:10px;margin:0}
+
+    /* ============ REVIEW ============ */
+    .ch-review{display:grid;gap:8px;margin-top:4px}
+    .ch-review__row{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+      padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);
+      font-size:13px;
+    }
+    .ch-review__key{color:var(--ink-3);flex-shrink:0;min-width:110px}
+    .ch-review__val{color:var(--ink);font-weight:600;text-align:right;word-break:break-word;flex:1}
+    .ch-review__val[data-empty="true"]{color:var(--ink-3);font-weight:400;font-style:italic}
+    .ch-review__edit{font-size:11px;font-weight:600;color:var(--blue);padding:2px 7px;border-radius:6px;flex-shrink:0}
+    .ch-review__edit:hover{background:var(--blue-50)}
+
+    /* ============ FOOTER ============ */
+    .ch-foot{
+      display:flex;align-items:center;gap:10px;
+      padding:16px 44px 24px;flex-shrink:0;
+    }
+    @media(max-width:560px){.ch-foot{padding:16px 22px 22px}}
+    .ch-foot__spacer{flex:1}
+    .ch-foot__hint{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:4px}
+    .ch-foot__hint kbd{font-family:var(--mono);font-size:10px;background:var(--surface-3);border:1px solid var(--line-strong);border-radius:4px;padding:1px 5px;color:var(--ink-2)}
+
+    .ch-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      font-size:14px;font-weight:600;padding:0 20px;height:46px;
+      border-radius:11px;border:1.5px solid var(--line-strong);
+      background:var(--surface);color:var(--ink);white-space:nowrap;
+      transition:background .14s,border-color .14s,transform .08s;
+    }
+    .ch-btn:hover{background:var(--surface-2);border-color:#b9c4d0}
+    .ch-btn:active{transform:translateY(.5px)}
+    .ch-btn svg{width:15px;height:15px}
+    .ch-btn--primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 1px 2px rgba(11,164,219,.25)}
+    .ch-btn--primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+    .ch-btn--ghost{background:transparent;border-color:transparent;color:var(--ink-2);padding:0 14px}
+    .ch-btn--ghost:hover{background:var(--surface-3);color:var(--ink)}
+    .ch-btn--sm{height:36px;padding:0 14px;font-size:12.5px}
+    .ch-btn[disabled]{opacity:.4;cursor:not-allowed}
+    .ch-btn--loading{position:relative;color:transparent!important}
+    .ch-btn--loading::after{
+      content:"";position:absolute;width:16px;height:16px;border-radius:50%;
+      border:2px solid rgba(255,255,255,.4);border-top-color:#fff;
+      animation:ch-spin .7s linear infinite;
+    }
+    @keyframes ch-spin{to{transform:rotate(360deg)}}
+
+    /* ============ CONFIRMATION ============ */
+    .ch-wz[data-view="done"] .ch-dots-wrap,
+    .ch-wz[data-view="done"] .ch-body,
+    .ch-wz[data-view="done"] .ch-foot{display:none}
+    .ch-confirm{display:none;padding:48px 44px;text-align:center}
+    .ch-wz[data-view="done"] .ch-confirm{display:block}
+    .ch-confirm__icon{width:64px;height:64px;border-radius:50%;background:var(--ok-50);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px;animation:ch-pop .4s var(--ease)}
+    @keyframes ch-pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+    .ch-confirm__icon svg{width:32px;height:32px}
+    .ch-confirm__title{font-size:22px;font-weight:700;margin-bottom:6px}
+    .ch-confirm__desc{font-size:13.5px;color:var(--ink-3);line-height:1.55;margin-bottom:20px;max-width:400px;margin-left:auto;margin-right:auto}
+    .ch-confirm__ref{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;background:var(--surface-2);border:1px solid var(--line);padding:8px 13px;border-radius:9px;color:var(--ink-2);margin-bottom:20px}
+    .ch-confirm__ref svg{width:13px;height:13px;color:var(--ink-3)}
+    .ch-confirm__summary{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:14px 16px;text-align:left;margin-bottom:20px}
+    .ch-confirm__row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0}
+    .ch-confirm__row span:first-child{color:var(--ink-3)}
+    .ch-confirm__row span:last-child{font-weight:600;color:var(--ink)}
+    .ch-confirm__actions{display:flex;gap:8px;justify-content:center}
+
+    /* ============ TOAST ============ */
+    .ch-toasts{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;display:grid;gap:6px;pointer-events:none;width:max-content;max-width:90%}
+    .ch-toast{display:flex;align-items:center;gap:7px;background:var(--ink);color:#fff;padding:9px 14px;border-radius:9px;font-size:12.5px;font-weight:500;box-shadow:var(--shadow-md);transform:translateY(40px);opacity:0;transition:transform .28s var(--ease),opacity .28s}
+    .ch-toast[data-show="true"]{transform:translateY(0);opacity:1}
+    .ch-toast svg{width:14px;height:14px;color:#7ee0a8;flex-shrink:0}
+    .ch-toast--err svg{color:#ff8a80}
+
+    /* ============ GLOBAL ERROR BANNER ============ */
+    .ch-banner{
+      display:none;align-items:flex-start;gap:8px;
+      padding:10px 14px;background:var(--err-50);border-bottom:1px solid var(--err-200);
+      font-size:12px;color:var(--err);font-weight:500;flex-shrink:0;
+    }
+    .ch-banner[data-visible="true"]{display:flex}
+    .ch-banner svg{width:14px;height:14px;flex-shrink:0;margin-top:1px}
+    .ch-banner__text{flex:1}
+    .ch-banner__close{color:var(--err);flex-shrink:0;padding:2px;border-radius:4px}
+    .ch-banner__close:hover{background:var(--err-200)}
+    .ch-banner__close svg{width:12px;height:12px}
+  </style>
+
+  <!-- TOP BAR -->
+  <div class="ch-top">
+    <div class="ch-top__brand">
+      <div class="ch-top__logo" aria-hidden="true">C</div>
+      CampusHub
+    </div>
+    <span class="ch-top__spacer"></span>
+    <span class="ch-top__save" id="ch-save" data-visible="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Saved
+    </span>
+    <span class="ch-top__count"><strong id="ch-count">1</strong> of <span id="ch-total">9</span></span>
+    <button class="ch-top__exit" type="button" id="ch-exit" aria-label="Exit wizard" title="Exit wizard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- GLOBAL ERROR BANNER -->
+  <div class="ch-banner" id="ch-banner" data-visible="false" role="alert">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span class="ch-banner__text" id="ch-banner-text"></span>
+    <button class="ch-banner__close" type="button" id="ch-banner-close" aria-label="Dismiss">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- STEP DOTS (labels row removed) -->
+  <div class="ch-dots-wrap">
+    <div class="ch-dots" id="ch-dots" aria-hidden="true"></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="ch-body" id="ch-body">
+
+    <!-- 0: FULL NAME -->
+    <section class="ch-panel" data-panel="0" data-active="true" aria-labelledby="wz-q0">
+      <div class="ch-eyebrow">Let's start with you</div>
+      <h1 class="ch-q" id="wz-q0">What is your name?</h1>
+      <p class="ch-hint">This appears on your supplier account and payout records.</p>
+      <div class="ch-field" data-field="fullName">
+        <div class="ch-name-grid">
+          <div><label class="ch-field__label" for="wz-firstName">First name <span class="req">*</span></label><input class="ch-input" id="wz-firstName" name="firstName" type="text" autocomplete="given-name" placeholder="Kwame" autofocus></div>
+          <div><label class="ch-field__label" for="wz-middleName">Middle name <span class="opt">optional</span></label><input class="ch-input" id="wz-middleName" name="middleName" type="text" autocomplete="additional-name" placeholder="Kofi"></div>
+          <div class="ch-name-grid__last"><label class="ch-field__label" for="wz-lastName">Last name <span class="req">*</span></label><input class="ch-input" id="wz-lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Asante"></div>
+        </div>
+        <input id="wz-fullName" name="fullName" type="hidden">
+        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter your first, middle, and last name to continue.</span>
+      </div>
+    </section>
+
+    <!-- 1: BUSINESS NAME -->
+    <section class="ch-panel" data-panel="1">
+      <div class="ch-eyebrow">Your storefront</div>
+      <h1 class="ch-q">What's your business called?</h1>
+      <p class="ch-hint">Retailers will see this name in the catalog when browsing products.</p>
+      <div class="ch-field" data-field="businessName">
+        <label class="ch-field__label" for="wz-businessName">Business name <span class="req">*</span></label>
+        <input class="ch-input" id="wz-businessName" name="businessName" type="text" autocomplete="organization" placeholder="Asante Electronics">
+        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a business name to continue.</span>
+      </div>
+    </section>
+
+    <!-- 2: PHONE + OTP -->
+    <section class="ch-panel" data-panel="2">
+      <div class="ch-eyebrow">Verify your phone</div>
+      <h1 class="ch-q">What number should we use?</h1>
+      <p class="ch-hint">We'll text a 6-digit code to confirm it's you. This is also where order alerts go.</p>
+      <div class="ch-field" data-field="phone">
+        <label class="ch-field__label" for="wz-phone">Phone number <span class="req">*</span></label>
+        <div class="ch-input-wrap">
+          <span class="ch-prefix">+233</span>
+          <input class="ch-input" id="wz-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="24 111 2233" maxlength="11">
+        </div>
+        <span class="ch-field__hint">9 digits after +233. Digits only.</span>
+        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a valid 9-digit phone number.</span>
+      </div>
+      <div style="margin-top:12px">
+        <div class="ch-field__label" style="margin-bottom:6px">Verification code</div>
+        <div class="ch-otp" id="wz-otp">
+          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="ch-btn ch-btn--ghost ch-btn--sm" type="button" id="wz-resend">Resend code</button>
+          <span class="ch-field__hint" id="wz-resend-hint" hidden></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3: PASSWORD -->
+    <section class="ch-panel" data-panel="3">
+      <div class="ch-eyebrow">Secure your account</div>
+      <h1 class="ch-q">Choose a password</h1>
+      <p class="ch-hint">At least 8 characters, with a number. You'll use this every time you log in.</p>
+      <div class="ch-field" data-field="password">
+        <label class="ch-field__label" for="wz-password">Password <span class="req">*</span></label>
+        <input class="ch-input" id="wz-password" name="password" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8">
+        <span class="ch-field__hint" id="wz-pw-strength">Use 8+ characters with at least one number.</span>
+        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Password must be 8+ characters and include a number.</span>
+      </div>
+    </section>
+
+    <!-- 4: CATEGORY -->
+    <section class="ch-panel" data-panel="4">
+      <div class="ch-eyebrow">Your first product</div>
+      <h1 class="ch-q">What are you selling?</h1>
+      <p class="ch-hint">Pick a category so retailers can find your product in the catalog.</p>
+      <div class="ch-field" data-field="category">
+        <label class="ch-field__label" for="wz-category">Category <span class="req">*</span></label>
+        <select class="ch-select" id="wz-category" name="category">
+          <option value="">Select a category…</option>
+          <option>Electronics</option>
+          <option>Phone accessories</option>
+          <option>Fashion</option>
+          <option>Books &amp; stationery</option>
+          <option>Food &amp; drinks</option>
+          <option>Home &amp; living</option>
+          <option>Health &amp; beauty</option>
+          <option>Sports &amp; outdoors</option>
+        </select>
+        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Choose a category to continue.</span>
+      </div>
+    </section>
+
+    <!-- 5: PRODUCT NAME + PRICE + STOCK -->
+    <section class="ch-panel" data-panel="5">
+      <div class="ch-eyebrow">Product details</div>
+      <h1 class="ch-q">Name and price it</h1>
+      <p class="ch-hint">The wholesale price is what retailers pay you. They add their own markup on top.</p>
+      <div class="ch-field" data-field="productName">
+        <label class="ch-field__label" for="wz-productName">Product name <span class="req">*</span></label>
+        <input class="ch-input" id="wz-productName" name="productName" type="text" placeholder="Wireless Earbuds Pro" maxlength="80">
+        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a product name.</span>
+      </div>
+      <div class="ch-pair">
+        <div class="ch-field" data-field="basePrice">
+          <label class="ch-field__label" for="wz-basePrice">Wholesale price <span class="req">*</span></label>
+          <div class="ch-input-wrap">
+            <span class="ch-prefix">GHS</span>
+            <input class="ch-input" id="wz-basePrice" name="basePrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="85.00">
+          </div>
+          <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a valid price.</span>
+        </div>
+        <div class="ch-field" data-field="simpleStock">
+          <label class="ch-field__label" for="wz-simpleStock">Stock on hand <span class="req">*</span></label>
+          <div class="ch-input-wrap">
+            <input class="ch-input" id="wz-simpleStock" name="simpleStock" type="number" inputmode="numeric" min="0" step="1" placeholder="142">
+            <span class="ch-suffix">units</span>
+          </div>
+          <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a stock count.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6: DESCRIPTION + IMAGE -->
+    <section class="ch-panel" data-panel="6">
+      <div class="ch-eyebrow">Make it stand out</div>
+      <h1 class="ch-q">Describe and photograph it</h1>
+      <p class="ch-hint">A clear description and at least one good photo are the biggest factors in whether a retailer adds your product.</p>
+      <div class="ch-field" data-field="productDesc">
+        <label class="ch-field__label" for="wz-productDesc">Description <span class="req">*</span></label>
+        <textarea class="ch-textarea" id="wz-productDesc" name="productDesc" maxlength="300" placeholder="Bluetooth 5.3, 30-hour battery, charging case included."></textarea>
+        <span class="ch-field__hint"><span id="wz-desc-count">0</span> / 300 characters</span>
+        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Add a short description.</span>
+      </div>
+      <div class="ch-field" data-field="photos" style="margin-top:4px">
+        <label class="ch-field__label">Product photos <span class="opt">optional, up to 3</span></label>
+        <div class="ch-drop" id="wz-drop" tabindex="0" role="button" aria-label="Add product photos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <div class="ch-drop__title">Add product photos</div>
+          <div class="ch-drop__hint">Click or drag images here — PNG, JPG, WebP · max 5 MB each</div>
+          <div class="ch-drop__preview" id="wz-drop-preview"></div>
+        </div>
+        <input type="file" id="wz-photo" accept="image/*" multiple class="sr-only">
+        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Photo failed validation.</span>
+      </div>
+    </section>
+
+    <!-- 7: FULFILLMENT -->
+    <section class="ch-panel" data-panel="7">
+      <div class="ch-eyebrow">Delivery</div>
+      <h1 class="ch-q">How does it reach the buyer?</h1>
+      <p class="ch-hint">This sets the promise the retailer makes to their buyer, so choose carefully.</p>
+      <div class="ch-choices">
+        <label class="ch-choice">
+          <input type="radio" name="fulfillment" value="ship">
+          <span class="ch-choice__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+          <span class="ch-choice__body">
+            <span class="ch-choice__title">Ship from supplier</span>
+            <span class="ch-choice__desc">You deliver to the buyer's hall or the retailer · +GHS 10</span>
+          </span>
+          <span class="ch-choice__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        </label>
+        <label class="ch-choice">
+          <input type="radio" name="fulfillment" value="pickup">
+          <span class="ch-choice__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span class="ch-choice__body">
+            <span class="ch-choice__title">Campus pickup</span>
+            <span class="ch-choice__desc">Buyer collects from your pickup point · Free</span>
+          </span>
+          <span class="ch-choice__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        </label>
+        <label class="ch-choice">
+          <input type="radio" name="fulfillment" value="digital">
+          <span class="ch-choice__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          <span class="ch-choice__body">
+            <span class="ch-choice__title">Digital delivery</span>
+            <span class="ch-choice__desc">Instant download or emailed file · Free</span>
+          </span>
+          <span class="ch-choice__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        </label>
+      </div>
+      <div class="ch-field" id="wz-date-field" style="display:none;margin-top:14px">
+        <label class="ch-field__label" for="wz-date">When is it available? <span class="opt">optional</span></label>
+        <input class="ch-input" id="wz-date" name="availableDate" type="date">
+      </div>
+      <div class="ch-field" data-field="fulfillment-error" style="margin-top:14px">
+        <span class="ch-field__error" id="wz-fulfillment-error" role="alert" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Choose a delivery method to continue.
+        </span>
+      </div>
+    </section>
+
+    <!-- 8: REVIEW -->
+    <section class="ch-panel" data-panel="8">
+      <div class="ch-eyebrow">One last look</div>
+      <h1 class="ch-q">Does everything look right?</h1>
+      <p class="ch-hint">Review your details below. You can go back and edit any step before publishing.</p>
+      <div class="ch-review" id="wz-review"></div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ch-foot">
+    <button class="ch-btn ch-btn--ghost" type="button" id="wz-back" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back
+    </button>
+    <span class="ch-foot__spacer"></span>
+    <span class="ch-foot__hint" id="wz-kbd-hint"><kbd>↵</kbd> to continue</span>
+    <button class="ch-btn ch-btn--primary" type="button" id="wz-next">
+      Continue
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div class="ch-confirm" id="wz-confirm">
+    <div class="ch-confirm__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="ch-confirm__title">You're all set, <span id="wz-confirm-name">Kwame</span></div>
+    <div class="ch-confirm__desc">Your product is queued for review. We'll text you when it goes live — usually within 24 hours.</div>
+    <div class="ch-confirm__ref">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span id="wz-ref">SUP-0142-LST-8841</span>
+    </div>
+    <div class="ch-confirm__summary" id="wz-confirm-summary"></div>
+    <div class="ch-confirm__actions">
+      <button class="ch-btn ch-btn--sm" type="button" id="wz-restart">Start another</button>
+      <button class="ch-btn ch-btn--primary ch-btn--sm" type="button" id="wz-done">Go to dashboard</button>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="ch-toasts" id="wz-toasts" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('ch-wz');
+  if (!root) return;
+  const $ = (s, c = root) => c.querySelector(s);
+  const $$ = (s, c = root) => [...c.querySelectorAll(s)];
+
+  const STORAGE_KEY = 'campushub.supplier.wizard.v2';
+  const MAX_PHOTOS = 3;
+  const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+  const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+
+  /* ---------- UTILITIES ---------- */
+  const escapeHtml = (s) => String(s ?? '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+
+  const safeJSON = (s, fallback) => {
+    try { return JSON.parse(s); } catch { return fallback; }
+  };
+
+  const toast = (msg, type = 'ok') => {
+    const region = $('#wz-toasts'); if (!region) return;
+    const el = document.createElement('div');
+    el.className = 'ch-toast' + (type === 'err' ? ' ch-toast--err' : '');
+    el.setAttribute('role', type === 'err' ? 'alert' : 'status');
+    const icon = type === 'err'
+      ? '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
+      : '<polyline points="20 6 9 17 4 12"/>';
+    el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><span>${escapeHtml(msg)}</span>`;
+    region.appendChild(el);
+    requestAnimationFrame(() => el.setAttribute('data-show', 'true'));
+    setTimeout(() => { el.removeAttribute('data-show'); setTimeout(() => el.remove(), 300); }, 2400);
+  };
+
+  const banner = {
+    show(msg) {
+      const b = $('#ch-banner'), t = $('#ch-banner-text');
+      if (!b || !t) return;
+      t.textContent = msg;
+      b.dataset.visible = 'true';
+    },
+    hide() {
+      const b = $('#ch-banner'); if (b) b.dataset.visible = 'false';
+    }
+  };
+  $('#ch-banner-close')?.addEventListener('click', () => banner.hide());
+
+  /* ---------- PERSISTENCE ---------- */
+  const store = {
+    fields: ['firstName','middleName','lastName','fullName','businessName','phone','password','category','productName','basePrice','simpleStock','productDesc','availableDate'],
+    save() {
+      try {
+        const data = { step: wizard.index, values: {}, photos: [] };
+        this.fields.forEach(name => {
+          const el = root.querySelector(`[name="${name}"]`);
+          if (el) data.values[name] = el.value;
+        });
+        const ful = root.querySelector('input[name="fulfillment"]:checked');
+        data.values.fulfillment = ful?.value || '';
+        data.photos = photo.files.map(f => ({ name: f.name, size: f.size, type: f.type }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        this.indicate();
+      } catch (error) {
+        console.error('Supplier signup draft could not be saved:', error);
+        banner.show('Draft saving is unavailable in this browser. Allow site storage and try again.');
+      }
+    },
+    load() {
+      let raw;
+      try { raw = safeJSON(localStorage.getItem(STORAGE_KEY), null); }
+      catch (error) { console.error('Supplier signup draft could not be loaded:', error); banner.show('Saved drafts are unavailable in this browser. Allow site storage and try again.'); return false; }
+      if (!raw || typeof raw !== 'object') return false;
+      try {
+        Object.entries(raw.values || {}).forEach(([name, value]) => {
+          if (!value) return;
+          if (name === 'fulfillment') {
+            const r = root.querySelector(`input[name="fulfillment"][value="${CSS.escape(value)}"]`);
+            if (r) r.checked = true;
+          } else {
+            const el = root.querySelector(`[name="${CSS.escape(name)}"]`);
+            if (el) el.value = value;
+          }
+        });
+        if (typeof raw.step === 'number' && raw.step >= 0 && raw.step <= wizard.labels.length - 1) {
+          wizard.index = raw.step;
+        }
+        return true;
+      } catch { return false; }
+    },
+    clear() { try { localStorage.removeItem(STORAGE_KEY); } catch {} },
+    indicate() {
+      const ind = $('#ch-save'); if (!ind) return;
+      ind.style.opacity = '1';
+      setTimeout(() => { ind.style.opacity = '.55'; }, 900);
+    }
+  };
+
+  /* ---------- VALIDATORS ---------- */
+  const validators = {
+    fullName: () => ($('#wz-firstName')?.value.trim() && $('#wz-lastName')?.value.trim()) || 'Enter your first and last name.',
+    businessName: v => v.trim().length >= 2 || 'Enter a business name.',
+    phone: v => /^\d{9}$/.test(v.replace(/\D/g, '')) || 'Enter a valid 9-digit phone number.',
+    password: v => (v.length >= 8 && /\d/.test(v)) || 'Use 8+ characters with at least one number.',
+    category: v => !!v || 'Choose a category.',
+    productName: v => v.trim().length >= 2 || 'Enter a product name.',
+    basePrice: v => (v !== '' && Number(v) >= 0 && !isNaN(Number(v))) || 'Enter a valid price.',
+    simpleStock: v => (v !== '' && Number(v) >= 0 && Number.isInteger(Number(v))) || 'Enter a whole stock count.',
+    productDesc: v => v.trim().length >= 10 || 'Add a short description (at least 10 characters).',
+  };
+
+  /* ---------- WIZARD ---------- */
+  const wizard = {
+    labels: ['Name','Store','Verify','Password','Category','Product','Photos','Delivery','Review'],
+    index: 0,
+    stepFields: [
+      ['fullName'],
+      ['businessName'],
+      ['phone'],
+      ['password'],
+      ['category'],
+      ['productName','basePrice','simpleStock'],
+      ['productDesc'],
+      ['fulfillment'],
+      [],
+    ],
+    init() {
+      this.buildDots();
+      $('#wz-next')?.addEventListener('click', () => this.next());
+      $('#wz-back')?.addEventListener('click', () => this.back());
+      $('#wz-restart')?.addEventListener('click', () => this.restart());
+      $('#wz-done')?.addEventListener('click', () => {
+        toast('Dashboard would open here (demo)');
+      });
+      $('#ch-exit')?.addEventListener('click', () => this.exit());
+
+      root.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || e.shiftKey) return;
+        const t = e.target;
+        if (t.tagName === 'TEXTAREA') return;
+        if (t.tagName === 'BUTTON') return;
+        e.preventDefault();
+        this.next();
+      });
+
+      $$('input, select, textarea', root).forEach(el => {
+        if (el.type === 'file' || el.type === 'radio') return;
+        if (!el.name || !validators[el.name]) return;
+        el.addEventListener('blur', () => this.validateField(el));
+        el.addEventListener('input', () => {
+          const field = el.closest('.ch-field');
+          if (field && field.dataset.invalid === 'true' && validators[el.name]) {
+            const res = validators[el.name](el.value);
+            if (res === true) field.dataset.invalid = 'false';
+          }
+        });
+      });
+
+      const restored = store.load();
+      this.render();
+      if (restored) setTimeout(() => toast('Resumed your saved draft'), 400);
+    },
+    buildDots() {
+      const dots = $('#ch-dots');
+      if (!dots) return;
+      dots.innerHTML = '';
+      this.labels.forEach((label, i) => {
+        if (i > 0) {
+          const line = document.createElement('span');
+          line.className = 'ch-line';
+          line.dataset.done = 'false';
+          line.dataset.line = String(i);
+          dots.appendChild(line);
+        }
+        const dot = document.createElement('span');
+        dot.className = 'ch-dot';
+        dot.dataset.step = String(i);
+        dot.innerHTML = `<span class="ch-dot__num">${i+1}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+        dots.appendChild(dot);
+      });
+    },
+    render() {
+      const i = this.index;
+      const total = this.labels.length;
+      $('#ch-count').textContent = String(i + 1);
+      $('#ch-total').textContent = String(total);
+
+      $$('.ch-panel', root).forEach(p => {
+        p.dataset.active = String(Number(p.dataset.panel) === i);
+      });
+
+      $$('.ch-dot', root).forEach(d => {
+        const step = Number(d.dataset.step);
+        d.dataset.state = step === i ? 'active' : (step < i ? 'done' : 'idle');
+      });
+      $$('.ch-line', root).forEach(l => {
+        const line = Number(l.dataset.line);
+        l.dataset.done = String(line <= i);
+      });
+
+      $('#wz-back').hidden = i === 0;
+      const nextBtn = $('#wz-next');
+      const isLast = i === total - 1;
+      if (nextBtn) {
+        nextBtn.innerHTML = isLast
+          ? `Publish product <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : `Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+      }
+      const kbdHint = $('#wz-kbd-hint');
+      if (kbdHint) kbdHint.hidden = isLast;
+
+      if (i === 8) this.renderReview();
+
+      const active = root.querySelector(`.ch-panel[data-panel="${i}"]`);
+      if (active) {
+        const first = active.querySelector('input:not([type="file"]):not([type="radio"]), select, textarea');
+        if (first && !window.matchMedia('(max-width: 560px)').matches) {
+          setTimeout(() => first.focus({ preventScroll: true }), 80);
+        }
+      }
+      store.save();
+    },
+    validateField(el) {
+      if (!el.name || !validators[el.name]) return true;
+      const field = el.closest('.ch-field');
+      const res = validators[el.name](el.value);
+      const valid = res === true;
+      if (field) field.dataset.invalid = String(!valid);
+      return valid;
+    },
+    validateStep(i) {
+      const fields = this.stepFields[i] || [];
+      let ok = true;
+      fields.forEach(name => {
+        if (name === 'fulfillment') {
+          const any = root.querySelector('input[name="fulfillment"]:checked');
+          const errEl = $('#wz-fulfillment-error');
+          if (!any) {
+            ok = false;
+            if (errEl) errEl.style.display = 'flex';
+          } else {
+            if (errEl) errEl.style.display = 'none';
+          }
+          return;
+        }
+        const el = root.querySelector(`[name="${name}"]`);
+        if (!el) return;
+        if (!this.validateField(el)) ok = false;
+      });
+      if (i === 2) {
+        const otpFilled = $$('#wz-otp .ch-otp__input').every(inp => inp.value.trim());
+        if (!otpFilled) {
+          ok = false;
+          toast('Enter all 6 verification digits', 'err');
+        }
+      }
+      return ok;
+    },
+    next() {
+      const i = this.index;
+      if (i === this.labels.length - 1) {
+        this.finish();
+        return;
+      }
+      if (!this.validateStep(i)) {
+        const active = root.querySelector(`.ch-panel[data-panel="${i}"]`);
+        const bad = active?.querySelector('.ch-field[data-invalid="true"] input, .ch-field[data-invalid="true"] select, .ch-field[data-invalid="true"] textarea');
+        bad?.focus();
+        toast('Please complete this step', 'err');
+        return;
+      }
+      this.index++;
+      this.render();
+    },
+    back() {
+      if (this.index > 0) { this.index--; this.render(); }
+    },
+    finish() {
+      for (let i = 0; i < this.labels.length - 1; i++) {
+        if (!this.validateStep(i)) {
+          this.index = i;
+          this.render();
+          toast(`Fix step ${i + 1}: ${this.labels[i]}`, 'err');
+          return;
+        }
+      }
+      const btn = $('#wz-next');
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('ch-btn--loading');
+      }
+      setTimeout(() => {
+        const name = $('#wz-fullName')?.value.trim() || 'there';
+        const firstName = name.split(/\s+/)[0];
+        $('#wz-confirm-name').textContent = firstName;
+        $('#wz-ref').textContent = 'SUP-0142-LST-' + String(Math.floor(1000 + Math.random() * 9000));
+        this.renderConfirmSummary();
+        root.dataset.view = 'done';
+        store.clear();
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('ch-btn--loading');
+        }
+      }, 600);
+    },
+    renderConfirmSummary() {
+      const summary = $('#wz-confirm-summary'); if (!summary) return;
+      const rows = [
+        ['Store', $('#wz-businessName')?.value.trim()],
+        ['Product', $('#wz-productName')?.value.trim()],
+        ['Price', $('#wz-basePrice')?.value ? 'GHS ' + $('#wz-basePrice').value : ''],
+        ['Delivery', root.querySelector('input[name="fulfillment"]:checked')?.value],
+      ].filter(([, v]) => v);
+      summary.innerHTML = rows.map(([k, v]) =>
+        `<div class="ch-confirm__row"><span>${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></div>`
+      ).join('');
+    },
+    renderReview() {
+      const wrap = $('#wz-review'); if (!wrap) return;
+      const ful = root.querySelector('input[name="fulfillment"]:checked')?.value || '';
+      const fulLabel = ful === 'ship' ? 'Ship from supplier' : ful === 'pickup' ? 'Campus pickup' : ful === 'digital' ? 'Digital delivery' : '';
+      const rows = [
+        { step: 0, key: 'Full name', val: $('#wz-fullName')?.value.trim() || '' },
+        { step: 1, key: 'Business', val: $('#wz-businessName')?.value.trim() || '' },
+        { step: 2, key: 'Phone', val: $('#wz-phone')?.value ? '+233 ' + $('#wz-phone').value : '' },
+        { step: 3, key: 'Password', val: $('#wz-password')?.value ? '••••••••' : '' },
+        { step: 4, key: 'Category', val: $('#wz-category')?.value || '' },
+        { step: 5, key: 'Product', val: $('#wz-productName')?.value.trim() || '' },
+        { step: 5, key: 'Price', val: $('#wz-basePrice')?.value ? 'GHS ' + $('#wz-basePrice').value : '' },
+        { step: 5, key: 'Stock', val: $('#wz-simpleStock')?.value ? $('#wz-simpleStock').value + ' units' : '' },
+        { step: 6, key: 'Description', val: $('#wz-productDesc')?.value.trim() || '' },
+        { step: 6, key: 'Photos', val: photo.files.length ? photo.files.length + ' attached' : '' },
+        { step: 7, key: 'Delivery', val: fulLabel },
+      ];
+      wrap.innerHTML = rows.map(({ step, key, val }) => `
+        <div class="ch-review__row">
+          <span class="ch-review__key">${escapeHtml(key)}</span>
+          <span class="ch-review__val"${val ? '' : ' data-empty="true"'}>${escapeHtml(val || 'Not set')}</span>
+          <button class="ch-review__edit" type="button" data-edit-step="${step}">Edit</button>
+        </div>
+      `).join('');
+
+      $$('.ch-review__edit', wrap).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = Number(btn.dataset.editStep);
+          if (!isNaN(s)) { wizard.index = s; wizard.render(); }
+        });
+      });
+    },
+    restart() {
+      if (!confirm('Clear all answers and start over?')) return;
+      $$('input, select, textarea', root).forEach(el => {
+        if (el.type === 'file') return;
+        if (el.type === 'radio' || el.type === 'checkbox') el.checked = false;
+        else el.value = '';
+      });
+      $$('.ch-field', root).forEach(f => delete f.dataset.invalid);
+      $$('.ch-otp__input', root).forEach(i => delete i.dataset.filled);
+      photo.clear();
+      store.clear();
+      root.dataset.view = 'form';
+      this.index = 0;
+      this.render();
+    },
+    exit() {
+      if (this.index === 0 && !$('#wz-fullName')?.value) {
+        toast('Nothing to exit');
+        return;
+      }
+      if (confirm('Leave the wizard? Your draft is saved and you can resume later.')) {
+        toast('Draft saved');
+      }
+    }
+  };
+
+  /* ---------- OTP ---------- */
+  const otp = {
+    init() {
+      const inputs = $$('#wz-otp .ch-otp__input', root);
+      inputs.forEach((inp, i) => {
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
+          inp.dataset.filled = String(!!inp.value);
+          if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !inp.value && i > 0) inputs[i - 1].focus();
+          if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); inputs[i - 1].focus(); }
+          if (e.key === 'ArrowRight' && i < inputs.length - 1) { e.preventDefault(); inputs[i + 1].focus(); }
+        });
+        inp.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+          if (!text) return;
+          const digits = text.slice(0, inputs.length).split('');
+          digits.forEach((d, di) => {
+            if (inputs[di]) {
+              inputs[di].value = d;
+              inputs[di].dataset.filled = 'true';
+            }
+          });
+          const nextEmpty = inputs.findIndex(inp => !inp.value);
+          (inputs[nextEmpty >= 0 ? nextEmpty : inputs.length - 1]).focus();
+        });
+      });
+      $('#wz-resend')?.addEventListener('click', () => this.resend());
+      $('#wz-phone')?.addEventListener('input', (e) => {
+        const digits = e.target.value.replace(/\D/g, '').slice(0, 9);
+        const formatted = digits.length > 5 ? `${digits.slice(0,2)} ${digits.slice(2,5)} ${digits.slice(5)}`
+          : digits.length > 2 ? `${digits.slice(0,2)} ${digits.slice(2)}`
+          : digits;
+        e.target.value = formatted;
+      });
+    },
+    resend() {
+      const btn = $('#wz-resend'), hint = $('#wz-resend-hint');
+      if (!btn) return;
+      btn.disabled = true;
+      const phone = $('#wz-phone')?.value.replace(/\D/g, '') || '';
+      toast(phone.length === 9 ? `Code sent to +233 ${phone.slice(0,2)} ${phone.slice(2,5)} ${phone.slice(5)}` : 'Enter a phone number first');
+      let sec = 30;
+      if (hint) { hint.hidden = false; hint.textContent = `Resend in ${sec}s`; }
+      const timer = setInterval(() => {
+        sec--;
+        if (hint) hint.textContent = `Resend in ${sec}s`;
+        if (sec <= 0) {
+          clearInterval(timer);
+          btn.disabled = false;
+          if (hint) hint.hidden = true;
+        }
+      }, 1000);
+    }
+  };
+
+  /* ---------- PHOTO UPLOAD ---------- */
+  const photo = {
+    files: [],
+    init() {
+      const drop = $('#wz-drop'), input = $('#wz-photo');
+      if (!drop || !input) return;
+      drop.addEventListener('click', () => input.click());
+      drop.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); }
+      });
+      drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.dataset.drag = 'true'; });
+      drop.addEventListener('dragleave', () => { drop.dataset.drag = 'false'; });
+      drop.addEventListener('drop', (e) => {
+        e.preventDefault(); drop.dataset.drag = 'false';
+        if (e.dataTransfer.files?.length) this.handle([...e.dataTransfer.files]);
+      });
+      input.addEventListener('change', () => {
+        if (input.files?.length) this.handle([...input.files]);
+        input.value = '';
+      });
+    },
+    handle(files) {
+      const errors = [];
+      const accepted = [];
+      for (const f of files) {
+        if (accepted.length >= MAX_PHOTOS - this.files.length) {
+          errors.push('Max ' + MAX_PHOTOS + ' photos'); break;
+        }
+        if (!ALLOWED_TYPES.includes(f.type)) {
+          errors.push(`${f.name}: unsupported type`); continue;
+        }
+        if (f.size > MAX_PHOTO_BYTES) {
+          errors.push(`${f.name}: over 5 MB`); continue;
+        }
+        accepted.push(f);
+      }
+      if (accepted.length) {
+        this.files = [...this.files, ...accepted].slice(0, MAX_PHOTOS);
+        this.render();
+        toast(`${accepted.length} photo${accepted.length > 1 ? 's' : ''} added`);
+      }
+      if (errors.length) toast(errors[0], 'err');
+    },
+    remove(idx) {
+      this.files.splice(idx, 1);
+      this.render();
+    },
+    clear() {
+      this.files = [];
+      this.render();
+    },
+    render() {
+      const preview = $('#wz-drop-preview'); if (!preview) return;
+      preview.innerHTML = '';
+      this.files.forEach((f, i) => {
+        const thumb = document.createElement('div');
+        thumb.className = 'ch-drop__thumb';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(f);
+        img.alt = '';
+        thumb.appendChild(img);
+        const rm = document.createElement('button');
+        rm.className = 'ch-drop__thumb-remove';
+        rm.type = 'button';
+        rm.setAttribute('aria-label', 'Remove photo');
+        rm.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+        rm.addEventListener('click', (e) => { e.stopPropagation(); this.remove(i); });
+        thumb.appendChild(rm);
+        preview.appendChild(thumb);
+      });
+    }
+  };
+
+  /* ---------- FULFILLMENT CONDITIONAL ---------- */
+  const fulfillment = {
+    init() {
+      $$('input[name="fulfillment"]', root).forEach(r => {
+        r.addEventListener('change', () => this.update());
+      });
+      this.update();
+    },
+    update() {
+      const val = root.querySelector('input[name="fulfillment"]:checked')?.value;
+      const dateField = $('#wz-date-field');
+      if (dateField) dateField.style.display = (val === 'ship' || val === 'pickup') ? 'flex' : 'none';
+      const err = $('#wz-fulfillment-error');
+      if (err && val) err.style.display = 'none';
+    }
+  };
+
+  /* ---------- PASSWORD STRENGTH ---------- */
+  const pwStrength = {
+    init() {
+      const input = $('#wz-password'), hint = $('#wz-pw-strength');
+      if (!input || !hint) return;
+      input.addEventListener('input', () => {
+        const v = input.value;
+        if (!v) { hint.textContent = 'Use 8+ characters with at least one number.'; hint.style.color = ''; return; }
+        const hasLen = v.length >= 8;
+        const hasNum = /\d/.test(v);
+        const hasLetter = /[a-zA-Z]/.test(v);
+        const hasSpecial = /[^a-zA-Z0-9]/.test(v);
+        if (hasLen && hasNum && hasLetter && hasSpecial) { hint.textContent = 'Strong password'; hint.style.color = 'var(--ok)'; }
+        else if (hasLen && hasNum && hasLetter) { hint.textContent = 'Good password'; hint.style.color = 'var(--blue-dark)'; }
+        else { hint.textContent = 'Weak — add ' + (!hasLen ? 'more characters' : '') + (!hasNum ? (hasLen ? '' : ' and ') + 'a number' : ''); hint.style.color = 'var(--warn)'; }
+      });
+    }
+  };
+
+  /* ---------- DESCRIPTION COUNTER ---------- */
+  const descCounter = {
+    init() {
+      const t = $('#wz-productDesc'), c = $('#wz-desc-count');
+      if (!t || !c) return;
+      const update = () => { c.textContent = String(t.value.length); };
+      t.addEventListener('input', update);
+      update();
+    }
+  };
+
+  /* ---------- PERSISTENCE WIRING ---------- */
+  function wirePersistence() {
+    $$('input, select, textarea', root).forEach(el => {
+      if (el.type === 'file') return;
+      const handler = () => store.save();
+      el.addEventListener('input', handler);
+      el.addEventListener('change', handler);
+    });
+  }
+
+  /* ---------- BOOT ---------- */
+  function boot() {
+    try {
+      wizard.init();
+      const syncFullName = () => {
+        $('#wz-fullName').value = [$('#wz-firstName')?.value, $('#wz-middleName')?.value, $('#wz-lastName')?.value].map(value => value?.trim()).filter(Boolean).join(' ');
+      };
+      ['wz-firstName','wz-middleName','wz-lastName'].forEach(id => $(`#${id}`)?.addEventListener('input', syncFullName));
+      syncFullName();
+      wirePersistence();
+      window.addEventListener('pagehide', () => store.save());
+      otp.init();
+      photo.init();
+      fulfillment.init();
+      pwStrength.init();
+      descCounter.init();
+    } catch (err) {
+      console.error('Wizard boot failed:', err);
+      banner.show('Something went wrong loading the wizard. Please refresh.');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<script src="auth-background.js"></script>
+</body>
+</html>

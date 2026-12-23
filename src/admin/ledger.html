@@ -1,10 +1,25 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ledger</title>
-</head>
-<body>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Platform Ledger — CampusHub Admin</title><link rel="stylesheet" href="admin-shared.css"></head><body><div class="app-layout"><aside class="sidebar">
+  <div class="sidebar-brand"><span class="icon">🎓</span><span class="brand-text">CampusHub</span></div>
+  <div class="nav-section"><span class="nav-section-text">Overview</span></div>
+  <a href="dashboard.html" class="nav-link"><span class="icon">📊</span><span class="nav-text">Dashboard</span></a>
+  <div class="nav-section"><span class="nav-section-text">Operations</span></div>
+  <a href="orders.html" class="nav-link"><span class="icon">📦</span><span class="nav-text">Orders</span></a>
+  <a href="payouts.html" class="nav-link"><span class="icon">💰</span><span class="nav-text">Payouts</span><span class="nav-badge">4</span></a>
+  <a href="disputes.html" class="nav-link"><span class="icon">⚖️</span><span class="nav-text">Disputes</span><span class="nav-badge">2</span></a>
+  <a href="ledger.html" class="nav-link active" aria-current="page"><span class="icon">📒</span><span class="nav-text">Ledger</span></a>
+  <div class="nav-section"><span class="nav-section-text">Users</span></div>
+  <a href="users.html" class="nav-link"><span class="icon">👥</span><span class="nav-text">Users</span></a>
+  <a href="verification.html" class="nav-link"><span class="icon">✅</span><span class="nav-text">Verification</span><span class="nav-badge">3</span></a>
+  <div class="nav-section"><span class="nav-section-text">Trust & Safety</span></div>
+  <a href="fraud.html" class="nav-link"><span class="icon">🚨</span><span class="nav-text">Fraud & Abuse</span></a>
+  <a href="support.html" class="nav-link"><span class="icon">💬</span><span class="nav-text">Support Inbox</span></a>
+  <div class="nav-section"><span class="nav-section-text">Growth</span></div>
+  <a href="config.html" class="nav-link"><span class="icon">⚙️</span><span class="nav-text">Configuration</span></a>
+  <a href="growth.html" class="nav-link"><span class="icon">📈</span><span class="nav-text">Promotions</span></a>
+  <a href="reports.html" class="nav-link"><span class="icon">📑</span><span class="nav-text">Reports</span></a>
+  <div class="nav-section"><span class="nav-section-text">System</span></div>
+  <a href="team.html" class="nav-link"><span class="icon">👨‍💼</span><span class="nav-text">Team & Audit</span></a>
+  <a href="login.html" class="nav-link logout-link"><span class="icon">🚪</span><span class="nav-text">Logout</span></a>
+</aside><main class="main"><header class="topbar"><div class="crumb">CampusHub <span>/</span> Admin</div><div class="topbar-right"><label class="global-search"><span>⌕</span><input type="search" placeholder="Search admin console" aria-label="Search admin console"></label><div class="profile-chip"><span class="profile-avatar">SA</span><span>Super Admin</span></div></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Admin workspace</div><h1>Platform Ledger</h1><p>Trace every movement and reconcile collected funds against payables, fees, refunds and payouts.</p></div></div>
+<div class="callout">Ledger equation: collected funds = supplier payables + retailer commissions + platform fees − refunds − payouts. Review discrepancies before closing a period.</div><div class="grid metrics" style="margin-top:15px"><article class="metric"><div class="metric-label">Total collected</div><div class="metric-value">GHS 42,800</div><div class="metric-note">Order payments</div></article><article class="metric"><div class="metric-label">Supplier payable</div><div class="metric-value">GHS 33,200</div><div class="metric-note">Accrued supplier earnings</div></article><article class="metric"><div class="metric-label">Retailer commissions</div><div class="metric-value">GHS 8,316</div><div class="metric-note">Accrued retailer earnings</div></article><article class="metric"><div class="metric-label">Platform fees</div><div class="metric-value">GHS 1,284</div><div class="metric-note">3% effective commission</div></article></div><div class="grid three-col"><article class="metric"><div class="metric-label">Refunds issued</div><div class="metric-value">GHS 320</div><div class="metric-note">This month</div></article><article class="metric"><div class="metric-label">Payouts made</div><div class="metric-value">GHS 38,000</div><div class="metric-note">Matched to statements</div></article><article class="metric"><div class="metric-label">Reconciliation balance</div><div class="metric-value">GHS 320</div><div class="metric-note">Outstanding payable · review</div></article></div>
+<section class="panel"><div class="panel-head"><div><h2>Money movements</h2><p>Order revenue, fees, payables, refunds and payouts</p></div><div class="heading-actions"><select class="control" style="width:auto"><option>All movement types</option><option>Order revenue</option><option>Platform fee</option><option>Payout</option><option>Refund</option></select><button class="btn" data-toast="Ledger CSV export prepared in this demo">Export CSV</button></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Reference</th><th>Party</th><th>Amount</th><th>Running balance</th><th>Reconciliation</th></tr></thead><tbody><tr><td>Dec 21</td><td><span class="chip green">Order revenue</span></td><td>#1042</td><td>Akua Boateng</td><td class="money">+GHS 225.00</td><td>GHS 4,480.00</td><td><span class="status ok">Matched</span></td></tr><tr><td>Dec 21</td><td><span class="chip blue">Platform fee</span></td><td>#1042 · 3%</td><td>CampusHub</td><td class="money">+GHS 6.75</td><td>GHS 4,486.75</td><td><span class="status ok">Matched</span></td></tr><tr><td>Dec 20</td><td><span class="chip">Supplier payable</span></td><td>#1039</td><td>Best Price GH</td><td class="money">−GHS 294.50</td><td>GHS 4,192.25</td><td><span class="status ok">Matched</span></td></tr><tr><td>Dec 20</td><td><span class="chip">Retailer commission</span></td><td>#1039</td><td>Campus Deals</td><td class="money">−GHS 9.30</td><td>GHS 4,182.95</td><td><span class="status ok">Matched</span></td></tr><tr><td>Dec 20</td><td><span class="chip red">Refund</span></td><td>#1036</td><td>Efua Mensah</td><td class="money">−GHS 80.00</td><td>GHS 4,102.95</td><td><span class="status warn">Review</span></td></tr><tr><td>Dec 20</td><td><span class="chip">Payout</span></td><td>PO-0410</td><td>Kofi Mensah</td><td class="money">−GHS 320.00</td><td>GHS 3,782.95</td><td><span class="status ok">Matched</span></td></tr></tbody></table></div><div class="pagination"><span>Showing 6 recent movements</span><button class="btn btn-sm" data-toast="More ledger entries loaded in this demo">Load more</button></div></section></div></main></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="admin-shared.js"></script></body></html>

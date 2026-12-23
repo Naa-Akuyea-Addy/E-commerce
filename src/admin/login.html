@@ -1,10 +1,38 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>login</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Admin Login — CampusHub</title>
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#fff;--primary:#0b1220;--radius:12px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}button,input{font:inherit}a{color:inherit;text-decoration:none}
+.login-shell{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+.login-brand{position:relative;overflow:hidden;background:linear-gradient(160deg,#0e7490,#155e75);color:#fff;padding:42px;display:flex;flex-direction:column;justify-content:space-between}
+.login-brand:before{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80") center/cover;opacity:.2}
+.brand-mark,.brand-copy{position:relative;z-index:1}.brand-mark{font-size:18px;font-weight:750;display:flex;align-items:center;gap:9px}.brand-logo{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--primary);color:#fff}.brand-copy h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.04em;max-width:480px;margin:0 0 14px}.brand-copy p{max-width:420px;color:rgba(255,255,255,.82);line-height:1.7;font-size:14px}.brand-foot{position:relative;z-index:1;font-size:11px;color:rgba(255,255,255,.72)}
+.login-panel{display:grid;place-items:center;padding:32px 24px}.login-card{width:min(100%,410px)}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.login-card h2{font-size:27px;letter-spacing:-.035em;margin:0}.login-card .intro{color:var(--muted);font-size:13px;margin:8px 0 24px}.field{margin-bottom:16px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:var(--radius);outline:0;background:#fff;color:var(--ink);font-size:14px}.field input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(15,23,42,.07)}.field input::placeholder{color:#94a3b8}.login-button{width:100%;border:0;border-radius:var(--radius);padding:14px;background:var(--primary);color:#fff;font-weight:650;font-size:15px;cursor:pointer;transition:background .15s}.login-button:hover{background:#1e293b}.login-note{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}.login-note[hidden]{display:none}
+@media(max-width:760px){.login-shell{grid-template-columns:1fr}.login-brand{min-height:230px;padding:26px}.brand-copy h1{font-size:30px}.brand-foot{display:none}.login-panel{padding:32px 20px}}
+</style>
 </head>
 <body>
+<div class="login-shell">
+  <section class="login-brand" aria-label="CampusHub Admin">
+    <div class="brand-mark"><span class="brand-logo">C</span> CampusHub Admin</div>
+    <div class="brand-copy"><h1>Operations, with a clear view.</h1><p>Sign in to manage CampusHub orders, users and platform operations.</p></div>
+    <div class="brand-foot">CampusHub Admin Console</div>
+  </section>
+  <main class="login-panel">
+    <form class="login-card" onsubmit="event.preventDefault();window.location.href='dashboard.html'">
+      <div class="eyebrow">Admin access</div>
+      <h2>Log in</h2>
+      <p class="intro">Enter your admin account details to continue.</p>
+      <div class="field"><label for="admin-email">Email address</label><input id="admin-email" type="email" autocomplete="username" placeholder="you@campushub.gh" required></div>
+      <div class="field"><label for="admin-password">Password</label><input id="admin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+      <button class="login-button" type="submit">Log in</button>
+    </form>
+  </main>
+</div>
 </body>
 </html>

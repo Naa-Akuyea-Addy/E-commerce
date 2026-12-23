@@ -1,10 +1,29 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>disputes</title>
-</head>
-<body>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dispute Resolution — CampusHub Admin</title><link rel="stylesheet" href="admin-shared.css"></head><body><div class="app-layout"><aside class="sidebar">
+  <div class="sidebar-brand"><span class="icon">🎓</span><span class="brand-text">CampusHub</span></div>
+  <div class="nav-section"><span class="nav-section-text">Overview</span></div>
+  <a href="dashboard.html" class="nav-link"><span class="icon">📊</span><span class="nav-text">Dashboard</span></a>
+  <div class="nav-section"><span class="nav-section-text">Operations</span></div>
+  <a href="orders.html" class="nav-link"><span class="icon">📦</span><span class="nav-text">Orders</span></a>
+  <a href="payouts.html" class="nav-link"><span class="icon">💰</span><span class="nav-text">Payouts</span><span class="nav-badge">4</span></a>
+  <a href="disputes.html" class="nav-link active" aria-current="page"><span class="icon">⚖️</span><span class="nav-text">Disputes</span><span class="nav-badge">2</span></a>
+  <a href="ledger.html" class="nav-link"><span class="icon">📒</span><span class="nav-text">Ledger</span></a>
+  <div class="nav-section"><span class="nav-section-text">Users</span></div>
+  <a href="users.html" class="nav-link"><span class="icon">👥</span><span class="nav-text">Users</span></a>
+  <a href="verification.html" class="nav-link"><span class="icon">✅</span><span class="nav-text">Verification</span><span class="nav-badge">3</span></a>
+  <div class="nav-section"><span class="nav-section-text">Trust & Safety</span></div>
+  <a href="fraud.html" class="nav-link"><span class="icon">🚨</span><span class="nav-text">Fraud & Abuse</span></a>
+  <a href="support.html" class="nav-link"><span class="icon">💬</span><span class="nav-text">Support Inbox</span></a>
+  <div class="nav-section"><span class="nav-section-text">Growth</span></div>
+  <a href="config.html" class="nav-link"><span class="icon">⚙️</span><span class="nav-text">Configuration</span></a>
+  <a href="growth.html" class="nav-link"><span class="icon">📈</span><span class="nav-text">Promotions</span></a>
+  <a href="reports.html" class="nav-link"><span class="icon">📑</span><span class="nav-text">Reports</span></a>
+  <div class="nav-section"><span class="nav-section-text">System</span></div>
+  <a href="team.html" class="nav-link"><span class="icon">👨‍💼</span><span class="nav-text">Team & Audit</span></a>
+  <a href="login.html" class="nav-link logout-link"><span class="icon">🚪</span><span class="nav-text">Logout</span></a>
+</aside><main class="main"><header class="topbar"><div class="crumb">CampusHub <span>/</span> Admin</div><div class="topbar-right"><label class="global-search"><span>⌕</span><input type="search" placeholder="Search admin console" aria-label="Search admin console"></label><div class="profile-chip"><span class="profile-avatar">SA</span><span>Super Admin</span></div></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Admin workspace</div><h1>Dispute Resolution</h1><p>Review evidence and history, then record a clear outcome for each party.</p></div></div>
+<div class="grid metrics"><article class="metric"><div class="metric-label">Open cases</div><div class="metric-value">2</div><div class="metric-note">Require a decision</div></article><article class="metric"><div class="metric-label">Escalated</div><div class="metric-value">1</div><div class="metric-note">Needs priority review</div></article><article class="metric"><div class="metric-label">Resolved this week</div><div class="metric-value">8</div><div class="metric-note">Across buyer and seller cases</div></article><article class="metric"><div class="metric-label">Refunds issued</div><div class="metric-value">GHS 320</div><div class="metric-note">This week</div></article></div>
+<section class="panel"><div class="panel-head"><div><h2>Open disputes</h2><p>Parties, order context, evidence and ticket history</p></div><select class="control" style="width:auto"><option>All statuses</option><option>Open</option><option>Escalated</option></select></div><div class="table-wrap"><table><thead><tr><th>Ticket / Order</th><th>Buyer</th><th>Retailer</th><th>Supplier</th><th>Issue & evidence</th><th>History</th><th>Status</th><th>Resolution</th></tr></thead><tbody>
+<tr><td><div class="cell-title">D-102 · #1036</div><div class="cell-sub">Opened Dec 20</div></td><td>Efua Mensah</td><td>Kofi Resells</td><td>Asante Electronics</td><td><div class="cell-title">Damaged item</div><div class="cell-sub">2 photos · 4 messages</div></td><td><button class="btn btn-sm" data-toast="Ticket history opened in this demo">View history</button></td><td><span class="status warn">Open</span></td><td><div class="heading-actions"><button class="btn btn-sm" data-toast="Release to supplier selected">Release</button><button class="btn btn-sm btn-primary" data-toast="Refund workflow opened below">Refund</button></div></td></tr>
+<tr><td><div class="cell-title">D-101 · #1029</div><div class="cell-sub">Opened Dec 19</div></td><td>Kojo Mensah</td><td>Ama's Shop</td><td>Campus Tech</td><td><div class="cell-title">Not delivered</div><div class="cell-sub">1 screenshot · 6 messages</div></td><td><button class="btn btn-sm" data-toast="Ticket history opened in this demo">View history</button></td><td><span class="status danger">Escalated</span></td><td><div class="heading-actions"><button class="btn btn-sm" data-toast="Split resolution selected">Split</button><button class="btn btn-sm btn-danger" data-toast="Reject resolution selected">Reject</button></div></td></tr>
+</tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Refund execution checklist · #1029</h2><p>Confirm each ledger step before completing the buyer refund</p></div><span class="chip amber">GHS 80.00</span></div><div class="panel-body"><div class="callout warning">A live refund must use the payment provider and write to the platform ledger.</div><div class="stack" style="margin-top:14px"><label class="list-item"><input type="checkbox"><span><strong>Reverse the buyer's MoMo payment</strong><p>Refund Kojo · +233 24 111 2233 · GHS 80.00</p></span></label><label class="list-item"><input type="checkbox"><span><strong>Adjust supplier payable</strong><p>Deduct GHS 80.00 from the supplier ledger.</p></span></label><label class="list-item"><input type="checkbox"><span><strong>Reverse retailer commission</strong><p>Deduct GHS 6.00 if already paid.</p></span></label><label class="list-item"><input type="checkbox"><span><strong>Record refund in platform ledger</strong><p>Attach the payment reference to order #1029.</p></span></label></div><div class="heading-actions" style="margin-top:15px"><button class="btn btn-primary" data-toast="Refund checklist confirmed in this demo">Confirm refund cascade</button><button class="btn" data-toast="Refund left pending review">Save for review</button></div></div></section></div></main></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="admin-shared.js"></script></body></html>

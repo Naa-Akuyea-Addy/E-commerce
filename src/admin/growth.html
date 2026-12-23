@@ -1,10 +1,25 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>growth</title>
-</head>
-<body>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Promotions and Referrals — CampusHub Admin</title><link rel="stylesheet" href="admin-shared.css"></head><body><div class="app-layout"><aside class="sidebar">
+  <div class="sidebar-brand"><span class="icon">🎓</span><span class="brand-text">CampusHub</span></div>
+  <div class="nav-section"><span class="nav-section-text">Overview</span></div>
+  <a href="dashboard.html" class="nav-link"><span class="icon">📊</span><span class="nav-text">Dashboard</span></a>
+  <div class="nav-section"><span class="nav-section-text">Operations</span></div>
+  <a href="orders.html" class="nav-link"><span class="icon">📦</span><span class="nav-text">Orders</span></a>
+  <a href="payouts.html" class="nav-link"><span class="icon">💰</span><span class="nav-text">Payouts</span><span class="nav-badge">4</span></a>
+  <a href="disputes.html" class="nav-link"><span class="icon">⚖️</span><span class="nav-text">Disputes</span><span class="nav-badge">2</span></a>
+  <a href="ledger.html" class="nav-link"><span class="icon">📒</span><span class="nav-text">Ledger</span></a>
+  <div class="nav-section"><span class="nav-section-text">Users</span></div>
+  <a href="users.html" class="nav-link"><span class="icon">👥</span><span class="nav-text">Users</span></a>
+  <a href="verification.html" class="nav-link"><span class="icon">✅</span><span class="nav-text">Verification</span><span class="nav-badge">3</span></a>
+  <div class="nav-section"><span class="nav-section-text">Trust & Safety</span></div>
+  <a href="fraud.html" class="nav-link"><span class="icon">🚨</span><span class="nav-text">Fraud & Abuse</span></a>
+  <a href="support.html" class="nav-link"><span class="icon">💬</span><span class="nav-text">Support Inbox</span></a>
+  <div class="nav-section"><span class="nav-section-text">Growth</span></div>
+  <a href="config.html" class="nav-link"><span class="icon">⚙️</span><span class="nav-text">Configuration</span></a>
+  <a href="growth.html" class="nav-link active" aria-current="page"><span class="icon">📈</span><span class="nav-text">Promotions</span></a>
+  <a href="reports.html" class="nav-link"><span class="icon">📑</span><span class="nav-text">Reports</span></a>
+  <div class="nav-section"><span class="nav-section-text">System</span></div>
+  <a href="team.html" class="nav-link"><span class="icon">👨‍💼</span><span class="nav-text">Team & Audit</span></a>
+  <a href="login.html" class="nav-link logout-link"><span class="icon">🚪</span><span class="nav-text">Logout</span></a>
+</aside><main class="main"><header class="topbar"><div class="crumb">CampusHub <span>/</span> Admin</div><div class="topbar-right"><label class="global-search"><span>⌕</span><input type="search" placeholder="Search admin console" aria-label="Search admin console"></label><div class="profile-chip"><span class="profile-avatar">SA</span><span>Super Admin</span></div></div></header><div class="content"><div class="page-heading"><div><div class="eyebrow">Admin workspace</div><h1>Promotions and Referrals</h1><p>Configure campaigns and referral rewards, then monitor redemption and referral activity.</p></div></div>
+<div class="grid metrics"><article class="metric"><div class="metric-label">Active promos</div><div class="metric-value">2</div><div class="metric-note">Platform and retailer funded</div></article><article class="metric"><div class="metric-label">Promo uses</div><div class="metric-value">299</div><div class="metric-note">287 CAMPUS10 · 12 AMA10</div></article><article class="metric"><div class="metric-label">Discount spend</div><div class="metric-value">GHS 3,444</div><div class="metric-note">Against GHS 4,000 budget</div></article><article class="metric"><div class="metric-label">Referral rewards</div><div class="metric-value">GHS 620</div><div class="metric-note">This month</div></article></div><div class="two-col"><section class="panel"><div class="panel-head"><div><h2>Discount campaigns</h2><p>Campus-wide, supplier-funded and retailer promotions</p></div><button class="btn btn-primary" data-toast="Promotion form opened">Create promotion</button></div><div class="table-wrap"><table><thead><tr><th>Code</th><th>Offer</th><th>Audience</th><th>Uses</th><th>Budget / funding</th><th>Expires</th><th>Status</th></tr></thead><tbody><tr><td><strong>CAMPUS10</strong></td><td>10% off</td><td>All campuses</td><td>287 / 500</td><td>GHS 3,444 / 4,000</td><td>Nov 28</td><td><span class="status ok">Active</span></td></tr><tr><td><strong>AMA10</strong></td><td>10% off</td><td>Ama’s Shop</td><td>12 / unlimited</td><td>Retailer funded</td><td>Dec 31</td><td><span class="status ok">Active</span></td></tr></tbody></table></div></section><section class="panel"><div class="panel-head"><div><h2>Referral program rules</h2><p>Configure rewards and eligibility</p></div></div><div class="panel-body stack"><div class="field"><label>Retailer referral reward (GHS)</label><input type="number" value="20"></div><div class="field"><label>Buyer referral credit (GHS)</label><input type="number" value="5"></div><div class="field"><label>Monthly cap per retailer (GHS)</label><input type="number" value="500"></div><div class="field"><label>Eligibility</label><select><option>Reward after first completed order</option><option>Reward after account verification</option></select></div><button class="btn btn-primary" data-toast="Referral rules saved in this demo">Save referral rules</button></div></section></div><section class="panel"><div class="panel-head"><div><h2>Referral activity</h2><p>Monitor completion and spot suspicious referral patterns</p></div></div><div class="table-wrap"><table><thead><tr><th>Referrer</th><th>Role</th><th>Invited users</th><th>Completed first order</th><th>Rewards paid</th><th>Review</th></tr></thead><tbody><tr><td>Ama Mensah</td><td>Retailer</td><td>8</td><td>6</td><td>GHS 120</td><td><span class="status ok">Normal</span></td></tr><tr><td>Kwame Asante</td><td>Supplier</td><td>4</td><td>3</td><td>GHS 60</td><td><span class="status ok">Normal</span></td></tr><tr><td>New account · SUP-0184</td><td>Supplier</td><td>21 in 1 day</td><td>0</td><td>GHS 0</td><td><span class="status warn">Review</span></td></tr></tbody></table></div></section>
+</div></main></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="admin-shared.js"></script></body></html>

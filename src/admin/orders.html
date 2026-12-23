@@ -1,10 +1,498 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>orders</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orders — CampusHub Admin</title>
+<style>
+/* ===== Design Tokens ===== */
+:root{
+  --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --bg:#ffffff; --primary:#0b1220; --danger:#dc2626; --ok:#16a34a; --warn:#f59e0b; --info:#2563eb;
+  --radius:12px; --bg-page:#f8fafc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg-page);font-size:14px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ===== Hover-expand Admin Sidebar ===== */
+.app-layout{display:flex;min-height:100vh}
+.sidebar{width:64px;background:var(--primary);color:#fff;padding:24px 8px;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-x:hidden;overflow-y:auto;transition:width .25s ease,padding .25s ease;z-index:100}
+.sidebar:hover{width:240px;padding-left:16px;padding-right:16px}
+.sidebar-brand{font-size:18px;font-weight:700;margin-bottom:32px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;min-height:24px;white-space:nowrap}
+.sidebar:hover .sidebar-brand{justify-content:flex-start;padding:0 12px}
+.sidebar-brand .icon{font-size:18px;min-width:24px;text-align:center}
+.brand-text,.nav-text,.nav-badge,.nav-section-text{opacity:0;max-width:0;overflow:hidden;pointer-events:none;white-space:nowrap;transition:opacity .18s ease,max-width .25s ease}
+.sidebar:hover .brand-text,.sidebar:hover .nav-text,.sidebar:hover .nav-badge,.sidebar:hover .nav-section-text{opacity:1;max-width:180px;pointer-events:auto}
+.nav-section{height:0;padding:0;overflow:hidden;font-size:11px;text-transform:uppercase;color:#64748b;letter-spacing:.05em;white-space:nowrap;transition:height .2s ease,padding .2s ease}
+.sidebar:hover .nav-section{height:auto;padding:16px 12px 8px}
+.nav-link{display:flex;align-items:center;justify-content:center;gap:0;padding:10px 8px;border-radius:8px;color:#94a3b8;font-size:13.5px;font-weight:500;margin-bottom:2px;cursor:pointer;transition:background .15s,color .15s,gap .2s,padding .2s;white-space:nowrap;min-height:40px}
+.sidebar:hover .nav-link{justify-content:flex-start;gap:12px;padding:10px 12px}
+.sidebar:hover .logout-link{margin-top:auto}
+.nav-link:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav-link.active{background:rgba(255,255,255,.1);color:#fff}
+.nav-link .icon{font-size:16px;min-width:20px;text-align:center;flex:none}
+.nav-link .nav-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:11px;padding:2px 7px;border-radius:99px;font-weight:600}
+.main{margin-left:64px;flex:1;display:flex;flex-direction:column;min-width:0;transition:margin-left .25s ease}
+.sidebar:hover~.main{margin-left:240px}
+
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 32px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.topbar-search{padding:10px 14px;border:1px solid var(--line);border-radius:99px;width:320px;font-size:13px}
+.admin-profile{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500}
+.admin-avatar{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+
+.content{padding:32px;flex:1}
+
+/* ===== Professional Orders Page Styles ===== */
+/* Tabs */
+.order-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto;scrollbar-width:thin}
+.order-tab{padding:12px 16px;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:.15s;display:flex;align-items:center;gap:8px}
+.order-tab:hover{color:var(--ink)}
+.order-tab.active{color:var(--ink);border-bottom-color:var(--primary);font-weight:600}
+.order-tab .count{background:var(--bg-page);padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;color:var(--muted)}
+.order-tab.active .count{background:#eff6ff;color:var(--info)}
+
+/* Toolbar */
+.toolbar{display:flex;justify-content:flex-end;align-items:center;margin-bottom:16px;gap:16px;flex-wrap:wrap}
+.search-box{position:relative;flex:1;max-width:400px}
+.search-box input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:8px;font-size:13px;outline:none;background:#fff}
+.search-box input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(15,23,42,0.05)}
+.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.toolbar-actions{display:flex;gap:10px}
+.toolbar-actions .btn{width:40px;height:40px;padding:0;justify-content:center;gap:0;background:#0b1220;color:#fff;border-color:#0b1220}
+.toolbar-actions .btn:hover{background:#1e293b;border-color:#1e293b}
+.toolbar-actions .btn svg{width:17px;height:17px;flex:none}
+
+/* Table */
+.table-container{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:13px 20px;font-size:11px;color:#fff;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #10141a;background:linear-gradient(180deg,#343a44 0%,#11151b 55%,#05070a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+td{padding:16px 20px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafafa;transition:background .15s}
+
+/* Avatars & User Info */
+.user-cell{display:flex;align-items:center;gap:12px}
+.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+.avatar.blue{background:#3b82f6}
+.avatar.purple{background:#8b5cf6}
+.avatar.emerald{background:#10b981}
+.avatar.amber{background:#f59e0b}
+.user-info{display:flex;flex-direction:column}
+.user-name{font-weight:500;color:var(--ink)}
+.user-meta{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Status Pills */
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:500}
+.status-pill.ok{background:#f0fdf4;color:#166534}
+.status-pill.warn{background:#fffbeb;color:#92400e}
+.status-pill.danger{background:#fef2f2;color:#991b1b}
+.status-pill.muted{background:#f1f5f9;color:#475569}
+.status-pill.info{background:#eff6ff;color:#1e40af}
+.status-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* Buttons */
+.btn{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn:hover{background:#f8fafc}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:#1e293b}
+.btn-ghost{background:transparent;border-color:transparent}
+.btn-ghost:hover{background:#f1f5f9}
+
+/* Pagination */
+.pagination{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px}
+
+.text-muted{color:var(--muted)}
+.text-sm{font-size:12px}
+
+/* Three-dot order actions */
+.table-container{overflow-x:auto}
+.action-cell{text-align:right;width:64px}
+.action-menu-wrap{position:relative;display:inline-block}
+.action-menu-trigger{width:36px;height:36px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font-size:24px;line-height:1;letter-spacing:1px;cursor:pointer}
+.action-menu-trigger:hover,.action-menu-trigger[aria-expanded="true"]{background:#f1f5f9;border-color:var(--line)}
+.action-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:176px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(15,23,42,.14)}
+.action-menu[hidden]{display:none}
+.action-menu-item{display:block;width:100%;padding:9px 11px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;text-align:left;white-space:nowrap;cursor:pointer}
+.action-menu-item:hover,.action-menu-item:focus-visible{background:#f1f5f9;outline:none}
+@media(max-width:900px){.content{padding:20px}.topbar{padding:14px 20px}.topbar-search{width:min(42vw,320px)}}
+@media(max-width:600px){.content{padding:14px}.toolbar{align-items:stretch}.search-box{max-width:none;flex-basis:100%}.toolbar-actions{flex-wrap:wrap}.pagination{gap:12px;flex-wrap:wrap}}
+</style>
 </head>
 <body>
+
+<div class="app-layout">
+  
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+  <div class="sidebar-brand"><span class="icon">🎓</span><span class="brand-text">CampusHub</span></div>
+  <div class="nav-section"><span class="nav-section-text">Overview</span></div>
+  <a href="dashboard.html" class="nav-link"><span class="icon">📊</span><span class="nav-text">Dashboard</span></a>
+  <div class="nav-section"><span class="nav-section-text">Operations</span></div>
+  <a href="orders.html" class="nav-link active"><span class="icon">📦</span><span class="nav-text">Orders</span></a>
+  <a href="payouts.html" class="nav-link"><span class="icon">💰</span><span class="nav-text">Payouts</span><span class="nav-badge">4</span></a>
+  <a href="disputes.html" class="nav-link"><span class="icon">⚖️</span><span class="nav-text">Disputes</span><span class="nav-badge">2</span></a>
+  <a href="ledger.html" class="nav-link"><span class="icon">📒</span><span class="nav-text">Ledger</span></a>
+  <div class="nav-section"><span class="nav-section-text">Users</span></div>
+  <a href="users.html" class="nav-link"><span class="icon">👥</span><span class="nav-text">Users</span></a>
+  <a href="verification.html" class="nav-link"><span class="icon">✅</span><span class="nav-text">Verification</span><span class="nav-badge">3</span></a>
+  <div class="nav-section"><span class="nav-section-text">Trust & Safety</span></div>
+  <a href="fraud.html" class="nav-link"><span class="icon">🚨</span><span class="nav-text">Fraud & Abuse</span></a>
+  <a href="support.html" class="nav-link"><span class="icon">💬</span><span class="nav-text">Support Inbox</span></a>
+  <div class="nav-section"><span class="nav-section-text">Growth</span></div>
+  <a href="config.html" class="nav-link"><span class="icon">⚙️</span><span class="nav-text">Configuration</span></a>
+  <a href="growth.html" class="nav-link"><span class="icon">📈</span><span class="nav-text">Promotions</span></a>
+  <a href="reports.html" class="nav-link"><span class="icon">📑</span><span class="nav-text">Reports</span></a>
+  <div class="nav-section"><span class="nav-section-text">System</span></div>
+  <a href="team.html" class="nav-link"><span class="icon">👨‍💼</span><span class="nav-text">Team & Audit</span></a>
+  <a href="login.html" class="nav-link logout-link"><span class="icon">🚪</span><span class="nav-text">Logout</span></a>
+</aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="topbar">
+      <input class="topbar-search" placeholder="Search orders, users, payouts...">
+      <div class="admin-profile">
+        <div>Super Admin</div>
+        <div class="admin-avatar">SA</div>
+      </div>
+    </div>
+
+    <div class="content">
+      
+      <!-- Tabs -->
+      <div class="order-tabs">
+        <div class="order-tab active">All Orders <span class="count">142</span></div>
+        <div class="order-tab">Pending <span class="count">12</span></div>
+        <div class="order-tab">Processing <span class="count">8</span></div>
+        <div class="order-tab">Shipped <span class="count">5</span></div>
+        <div class="order-tab">Delivered <span class="count">110</span></div>
+        <div class="order-tab">Disputed <span class="count" style="background:#fef2f2;color:#991b1b">2</span></div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-actions">
+          <button class="btn" type="button" aria-label="Export CSV" title="Export CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button class="btn" type="button" aria-label="Filter orders" title="Filter orders">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          </button>
+          <button class="btn" type="button" aria-label="Choose date range" title="Choose date range">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Retailer</th>
+              <th>Supplier</th>
+              <th>Total</th>
+              <th>Payment</th>
+              <th>Delivery</th>
+              <th>Status</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row 1: Stuck Order -->
+            <tr>
+              <td>
+                <div style="font-weight:600;color:var(--info);cursor:pointer">#1039</div>
+              </td>
+              <td>
+                <div style="font-weight:500">Dec 20</div>
+                <div class="text-muted text-sm">2 days ago</div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar amber">AS</div>
+                  <div class="user-info">
+                    <span class="user-name">Adwoa Smith</span>
+                    <span class="user-meta">Unity Hall, KNUST</span>
+                  </div>
+                </div>
+              </td>
+              <td><div class="user-info"><span class="user-name">Campus Deals</span></div></td>
+              <td><div class="user-info"><span class="user-name">Best Price GH</span></div></td>
+              <td style="font-weight:600">GHS 310.00</td>
+              <td>
+                <span class="status-pill muted">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  MoMo
+                </span>
+              </td>
+              <td>
+                <div class="user-info">
+                  <span class="user-name">Room Delivery</span>
+                  <span class="user-meta">GHS 5.00</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-pill danger">
+                  <span class="status-dot"></span>
+                  Pending > 24h
+                </span>
+              </td>
+              <td class="action-cell">
+                <div class="action-menu-wrap">
+                  <button type="button" class="action-menu-trigger" aria-label="Actions for order" aria-haspopup="menu" aria-expanded="false">⋯</button>
+                  <div class="action-menu" role="menu" hidden><button type="button" class="action-menu-item" role="menuitem" data-order-action="view-order">View details</button><button type="button" class="action-menu-item" role="menuitem" data-order-action="remind-supplier">Remind supplier</button></div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 2: Delivered -->
+            <tr>
+              <td>
+                <div style="font-weight:600;color:var(--info);cursor:pointer">#1042</div>
+              </td>
+              <td>
+                <div style="font-weight:500">Dec 21</div>
+                <div class="text-muted text-sm">Today, 10:15 AM</div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar blue">AB</div>
+                  <div class="user-info">
+                    <span class="user-name">Akua Boateng</span>
+                    <span class="user-meta">Republic Hall, KNUST</span>
+                  </div>
+                </div>
+              </td>
+              <td><div class="user-info"><span class="user-name">Ama's Shop</span></div></td>
+              <td><div class="user-info"><span class="user-name">Asante Electronics</span></div></td>
+              <td style="font-weight:600">GHS 225.00</td>
+              <td>
+                <span class="status-pill muted">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  MoMo
+                </span>
+              </td>
+              <td>
+                <div class="user-info">
+                  <span class="user-name">Campus Pickup</span>
+                  <span class="user-meta">Ayeduase Gate</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-pill ok">
+                  <span class="status-dot"></span>
+                  Delivered
+                </span>
+              </td>
+              <td class="action-cell">
+                <div class="action-menu-wrap">
+                  <button type="button" class="action-menu-trigger" aria-label="Actions for order" aria-haspopup="menu" aria-expanded="false">⋯</button>
+                  <div class="action-menu" role="menu" hidden><button type="button" class="action-menu-item" role="menuitem" data-order-action="view-order">View details</button><button type="button" class="action-menu-item" role="menuitem" data-order-action="contact-buyer">Contact buyer</button></div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 3: Shipped -->
+            <tr>
+              <td>
+                <div style="font-weight:600;color:var(--info);cursor:pointer">#1041</div>
+              </td>
+              <td>
+                <div style="font-weight:500">Dec 21</div>
+                <div class="text-muted text-sm">Today, 09:30 AM</div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar purple">KM</div>
+                  <div class="user-info">
+                    <span class="user-name">Kwesi Mensah</span>
+                    <span class="user-meta">Legon Main Gate</span>
+                  </div>
+                </div>
+              </td>
+              <td><div class="user-info"><span class="user-name">Kofi Resells</span></div></td>
+              <td><div class="user-info"><span class="user-name">Campus Tech</span></div></td>
+              <td style="font-weight:600">GHS 120.00</td>
+              <td>
+                <span class="status-pill muted">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  Cash (COD)
+                </span>
+              </td>
+              <td>
+                <div class="user-info">
+                  <span class="user-name">Room Delivery</span>
+                  <span class="user-meta">GHS 8.00</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-pill info">
+                  <span class="status-dot"></span>
+                  Shipped
+                </span>
+              </td>
+              <td class="action-cell">
+                <div class="action-menu-wrap">
+                  <button type="button" class="action-menu-trigger" aria-label="Actions for order" aria-haspopup="menu" aria-expanded="false">⋯</button>
+                  <div class="action-menu" role="menu" hidden><button type="button" class="action-menu-item" role="menuitem" data-order-action="view-order">View details</button><button type="button" class="action-menu-item" role="menuitem" data-order-action="contact-buyer">Contact buyer</button></div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 4: Processing -->
+            <tr>
+              <td>
+                <div style="font-weight:600;color:var(--info);cursor:pointer">#1040</div>
+              </td>
+              <td>
+                <div style="font-weight:500">Dec 21</div>
+                <div class="text-muted text-sm">Today, 08:45 AM</div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar emerald">YD</div>
+                  <div class="user-info">
+                    <span class="user-name">Yaa Darko</span>
+                    <span class="user-meta">Africa Hall, KNUST</span>
+                  </div>
+                </div>
+              </td>
+              <td><div class="user-info"><span class="user-name">Ama's Shop</span></div></td>
+              <td><div class="user-info"><span class="user-name">Asante Electronics</span></div></td>
+              <td style="font-weight:600">GHS 85.00</td>
+              <td>
+                <span class="status-pill muted">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  MoMo
+                </span>
+              </td>
+              <td>
+                <div class="user-info">
+                  <span class="user-name">Campus Pickup</span>
+                  <span class="user-meta">Unity Hall</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-pill warn">
+                  <span class="status-dot"></span>
+                  Processing
+                </span>
+              </td>
+              <td class="action-cell">
+                <div class="action-menu-wrap">
+                  <button type="button" class="action-menu-trigger" aria-label="Actions for order" aria-haspopup="menu" aria-expanded="false">⋯</button>
+                  <div class="action-menu" role="menu" hidden><button type="button" class="action-menu-item" role="menuitem" data-order-action="view-order">View details</button><button type="button" class="action-menu-item" role="menuitem" data-order-action="contact-buyer">Contact buyer</button></div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 5: Disputed -->
+            <tr>
+              <td>
+                <div style="font-weight:600;color:var(--info);cursor:pointer">#1036</div>
+              </td>
+              <td>
+                <div style="font-weight:500">Dec 19</div>
+                <div class="text-muted text-sm">4 days ago</div>
+              </td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar amber">EM</div>
+                  <div class="user-info">
+                    <span class="user-name">Efua Mensah</span>
+                    <span class="user-meta">KNUST</span>
+                  </div>
+                </div>
+              </td>
+              <td><div class="user-info"><span class="user-name">Kofi Resells</span></div></td>
+              <td><div class="user-info"><span class="user-name">Asante Electronics</span></div></td>
+              <td style="font-weight:600">GHS 80.00</td>
+              <td>
+                <span class="status-pill muted">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  MoMo
+                </span>
+              </td>
+              <td>
+                <div class="user-info">
+                  <span class="user-name">Room Delivery</span>
+                  <span class="user-meta">GHS 5.00</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-pill danger">
+                  <span class="status-dot"></span>
+                  Disputed
+                </span>
+              </td>
+              <td class="action-cell">
+                <div class="action-menu-wrap">
+                  <button type="button" class="action-menu-trigger" aria-label="Actions for order" aria-haspopup="menu" aria-expanded="false">⋯</button>
+                  <div class="action-menu" role="menu" hidden><button type="button" class="action-menu-item" role="menuitem" data-order-action="view-order">View details</button><button type="button" class="action-menu-item" role="menuitem" data-order-action="resolve-dispute">Resolve dispute</button></div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <!-- Pagination -->
+        <div class="pagination">
+          <div>Showing 1 to 5 of 142 orders</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-sm" disabled>Previous</button>
+            <button class="btn btn-sm">Next</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+const actionMenus = [...document.querySelectorAll('.action-menu-wrap')];
+function closeActionMenus(except = null) {
+  actionMenus.forEach((wrap) => {
+    if (wrap === except) return;
+    const trigger = wrap.querySelector('.action-menu-trigger');
+    wrap.querySelector('.action-menu').hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+  });
+}
+actionMenus.forEach((wrap) => {
+  const trigger = wrap.querySelector('.action-menu-trigger');
+  const menu = wrap.querySelector('.action-menu');
+  trigger.addEventListener('click', () => {
+    const opening = menu.hidden;
+    closeActionMenus(wrap);
+    menu.hidden = !opening;
+    trigger.setAttribute('aria-expanded', String(opening));
+    if (opening) menu.querySelector('.action-menu-item')?.focus();
+  });
+  menu.addEventListener('click', (event) => {
+    const item = event.target.closest('[data-order-action]');
+    if (!item) return;
+    closeActionMenus();
+    trigger.focus();
+  });
+});
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.action-menu-wrap')) closeActionMenus();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    const open = document.querySelector('.action-menu-trigger[aria-expanded="true"]');
+    closeActionMenus();
+    open?.focus();
+  }
+});
+</script>
 </body>
 </html>
