@@ -106,12 +106,6 @@
     .ch-field__label .req{color:var(--blue);font-weight:700}
     .ch-field__label .opt{color:var(--ink-3);font-weight:400;font-size:11px}
     .ch-field__hint{font-size:11.5px;color:var(--ink-3);line-height:1.4}
-    .ch-field__error{font-size:12px;color:var(--err);font-weight:500;display:none;align-items:center;gap:5px;margin-top:2px}
-    .ch-field__error svg{width:13px;height:13px;flex-shrink:0}
-    .ch-field[data-invalid="true"] .ch-field__error{display:flex}
-    .ch-field[data-invalid="true"] .ch-input,
-    .ch-field[data-invalid="true"] .ch-textarea,
-    .ch-field[data-invalid="true"] .ch-select{border-color:var(--err);background:var(--err-50)}
 
     .ch-input{
       width:100%;height:50px;padding:0 16px;font-size:15px;font-weight:500;
@@ -328,7 +322,6 @@
           <div class="ch-name-grid__last"><label class="ch-field__label" for="wz-lastName">Last name <span class="req">*</span></label><input class="ch-input" id="wz-lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Asante"></div>
         </div>
         <input id="wz-fullName" name="fullName" type="hidden">
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter your first, middle, and last name to continue.</span>
       </div>
     </section>
 
@@ -340,7 +333,6 @@
       <div class="ch-field" data-field="businessName">
         <label class="ch-field__label" for="wz-businessName">Business name <span class="req">*</span></label>
         <input class="ch-input" id="wz-businessName" name="businessName" type="text" autocomplete="organization" placeholder="Asante Electronics">
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a business name to continue.</span>
       </div>
     </section>
 
@@ -353,20 +345,19 @@
         <label class="ch-field__label" for="wz-phone">Phone number <span class="req">*</span></label>
         <div class="ch-input-wrap">
           <span class="ch-prefix">+233</span>
-          <input class="ch-input" id="wz-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="24 111 2233" maxlength="11">
+          <input class="ch-input" id="wz-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="24 111 2233">
         </div>
         <span class="ch-field__hint">9 digits after +233. Digits only.</span>
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a valid 9-digit phone number.</span>
       </div>
       <div style="margin-top:12px">
         <div class="ch-field__label" style="margin-bottom:6px">Verification code</div>
         <div class="ch-otp" id="wz-otp">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 1" autocomplete="one-time-code">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 2">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 3">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 4">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 5">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 6">
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <button class="ch-btn ch-btn--ghost ch-btn--sm" type="button" id="wz-resend">Resend code</button>
@@ -379,12 +370,11 @@
     <section class="ch-panel" data-panel="3">
       <div class="ch-eyebrow">Secure your account</div>
       <h1 class="ch-q">Choose a password</h1>
-      <p class="ch-hint">At least 8 characters, with a number. You'll use this every time you log in.</p>
+      <p class="ch-hint">Choose a password for your account.</p>
       <div class="ch-field" data-field="password">
         <label class="ch-field__label" for="wz-password">Password <span class="req">*</span></label>
-        <input class="ch-input" id="wz-password" name="password" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8">
-        <span class="ch-field__hint" id="wz-pw-strength">Use 8+ characters with at least one number.</span>
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Password must be 8+ characters and include a number.</span>
+        <input class="ch-input" id="wz-password" name="password" type="password" autocomplete="new-password" placeholder="••••••••">
+
       </div>
     </section>
 
@@ -406,7 +396,6 @@
           <option>Health &amp; beauty</option>
           <option>Sports &amp; outdoors</option>
         </select>
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Choose a category to continue.</span>
       </div>
     </section>
 
@@ -417,8 +406,7 @@
       <p class="ch-hint">The wholesale price is what retailers pay you. They add their own markup on top.</p>
       <div class="ch-field" data-field="productName">
         <label class="ch-field__label" for="wz-productName">Product name <span class="req">*</span></label>
-        <input class="ch-input" id="wz-productName" name="productName" type="text" placeholder="Wireless Earbuds Pro" maxlength="80">
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a product name.</span>
+        <input class="ch-input" id="wz-productName" name="productName" type="text" placeholder="Wireless Earbuds Pro">
       </div>
       <div class="ch-pair">
         <div class="ch-field" data-field="basePrice">
@@ -427,7 +415,6 @@
             <span class="ch-prefix">GHS</span>
             <input class="ch-input" id="wz-basePrice" name="basePrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="85.00">
           </div>
-          <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a valid price.</span>
         </div>
         <div class="ch-field" data-field="simpleStock">
           <label class="ch-field__label" for="wz-simpleStock">Stock on hand <span class="req">*</span></label>
@@ -435,7 +422,6 @@
             <input class="ch-input" id="wz-simpleStock" name="simpleStock" type="number" inputmode="numeric" min="0" step="1" placeholder="142">
             <span class="ch-suffix">units</span>
           </div>
-          <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a stock count.</span>
         </div>
       </div>
     </section>
@@ -447,20 +433,18 @@
       <p class="ch-hint">A clear description and at least one good photo are the biggest factors in whether a retailer adds your product.</p>
       <div class="ch-field" data-field="productDesc">
         <label class="ch-field__label" for="wz-productDesc">Description <span class="req">*</span></label>
-        <textarea class="ch-textarea" id="wz-productDesc" name="productDesc" maxlength="300" placeholder="Bluetooth 5.3, 30-hour battery, charging case included."></textarea>
+        <textarea class="ch-textarea" id="wz-productDesc" name="productDesc" placeholder="Bluetooth 5.3, 30-hour battery, charging case included."></textarea>
         <span class="ch-field__hint"><span id="wz-desc-count">0</span> / 300 characters</span>
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Add a short description.</span>
       </div>
       <div class="ch-field" data-field="photos" style="margin-top:4px">
-        <label class="ch-field__label">Product photos <span class="opt">optional, up to 3</span></label>
+        <label class="ch-field__label">Product photos <span class="opt">optional</span></label>
         <div class="ch-drop" id="wz-drop" tabindex="0" role="button" aria-label="Add product photos">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <div class="ch-drop__title">Add product photos</div>
-          <div class="ch-drop__hint">Click or drag images here — PNG, JPG, WebP · max 5 MB each</div>
+          <div class="ch-drop__hint">Click or drag image files here.</div>
           <div class="ch-drop__preview" id="wz-drop-preview"></div>
         </div>
-        <input type="file" id="wz-photo" accept="image/*" multiple class="sr-only">
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Photo failed validation.</span>
+        <input type="file" id="wz-photo" multiple class="sr-only">
       </div>
     </section>
 
@@ -502,20 +486,12 @@
         <label class="ch-field__label" for="wz-date">When is it available? <span class="opt">optional</span></label>
         <input class="ch-input" id="wz-date" name="availableDate" type="date">
       </div>
-      <div class="ch-field" data-field="fulfillment-error" style="margin-top:14px">
-        <span class="ch-field__error" id="wz-fulfillment-error" role="alert" style="display:none">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Choose a delivery method to continue.
-        </span>
-      </div>
     </section>
 
     <!-- 8: REVIEW -->
     <section class="ch-panel" data-panel="8">
-      <div class="ch-eyebrow">One last look</div>
-      <h1 class="ch-q">Does everything look right?</h1>
-      <p class="ch-hint">Review your details below. You can go back and edit any step before publishing.</p>
-      <div class="ch-review" id="wz-review"></div>
+      <div class="ch-eyebrow">Product preview</div>
+      <h1 class="ch-q">Review your product</h1>
     </section>
   </div>
 
@@ -564,9 +540,6 @@
   const $$ = (s, c = root) => [...c.querySelectorAll(s)];
 
   const STORAGE_KEY = 'campushub.supplier.wizard.v2';
-  const MAX_PHOTOS = 3;
-  const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
-  const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
   /* ---------- UTILITIES ---------- */
   const escapeHtml = (s) => String(s ?? '')
@@ -654,34 +627,10 @@
     }
   };
 
-  /* ---------- VALIDATORS ---------- */
-  const validators = {
-    fullName: () => ($('#wz-firstName')?.value.trim() && $('#wz-lastName')?.value.trim()) || 'Enter your first and last name.',
-    businessName: v => v.trim().length >= 2 || 'Enter a business name.',
-    phone: v => /^\d{9}$/.test(v.replace(/\D/g, '')) || 'Enter a valid 9-digit phone number.',
-    password: v => (v.length >= 8 && /\d/.test(v)) || 'Use 8+ characters with at least one number.',
-    category: v => !!v || 'Choose a category.',
-    productName: v => v.trim().length >= 2 || 'Enter a product name.',
-    basePrice: v => (v !== '' && Number(v) >= 0 && !isNaN(Number(v))) || 'Enter a valid price.',
-    simpleStock: v => (v !== '' && Number(v) >= 0 && Number.isInteger(Number(v))) || 'Enter a whole stock count.',
-    productDesc: v => v.trim().length >= 10 || 'Add a short description (at least 10 characters).',
-  };
-
   /* ---------- WIZARD ---------- */
   const wizard = {
     labels: ['Name','Store','Verify','Password','Category','Product','Photos','Delivery','Review'],
     index: 0,
-    stepFields: [
-      ['fullName'],
-      ['businessName'],
-      ['phone'],
-      ['password'],
-      ['category'],
-      ['productName','basePrice','simpleStock'],
-      ['productDesc'],
-      ['fulfillment'],
-      [],
-    ],
     init() {
       this.buildDots();
       $('#wz-next')?.addEventListener('click', () => this.next());
@@ -699,19 +648,6 @@
         if (t.tagName === 'BUTTON') return;
         e.preventDefault();
         this.next();
-      });
-
-      $$('input, select, textarea', root).forEach(el => {
-        if (el.type === 'file' || el.type === 'radio') return;
-        if (!el.name || !validators[el.name]) return;
-        el.addEventListener('blur', () => this.validateField(el));
-        el.addEventListener('input', () => {
-          const field = el.closest('.ch-field');
-          if (field && field.dataset.invalid === 'true' && validators[el.name]) {
-            const res = validators[el.name](el.value);
-            if (res === true) field.dataset.invalid = 'false';
-          }
-        });
       });
 
       const restored = store.load();
@@ -778,53 +714,10 @@
       }
       store.save();
     },
-    validateField(el) {
-      if (!el.name || !validators[el.name]) return true;
-      const field = el.closest('.ch-field');
-      const res = validators[el.name](el.value);
-      const valid = res === true;
-      if (field) field.dataset.invalid = String(!valid);
-      return valid;
-    },
-    validateStep(i) {
-      const fields = this.stepFields[i] || [];
-      let ok = true;
-      fields.forEach(name => {
-        if (name === 'fulfillment') {
-          const any = root.querySelector('input[name="fulfillment"]:checked');
-          const errEl = $('#wz-fulfillment-error');
-          if (!any) {
-            ok = false;
-            if (errEl) errEl.style.display = 'flex';
-          } else {
-            if (errEl) errEl.style.display = 'none';
-          }
-          return;
-        }
-        const el = root.querySelector(`[name="${name}"]`);
-        if (!el) return;
-        if (!this.validateField(el)) ok = false;
-      });
-      if (i === 2) {
-        const otpFilled = $$('#wz-otp .ch-otp__input').every(inp => inp.value.trim());
-        if (!otpFilled) {
-          ok = false;
-          toast('Enter all 6 verification digits', 'err');
-        }
-      }
-      return ok;
-    },
     next() {
       const i = this.index;
       if (i === this.labels.length - 1) {
         this.finish();
-        return;
-      }
-      if (!this.validateStep(i)) {
-        const active = root.querySelector(`.ch-panel[data-panel="${i}"]`);
-        const bad = active?.querySelector('.ch-field[data-invalid="true"] input, .ch-field[data-invalid="true"] select, .ch-field[data-invalid="true"] textarea');
-        bad?.focus();
-        toast('Please complete this step', 'err');
         return;
       }
       this.index++;
@@ -834,14 +727,6 @@
       if (this.index > 0) { this.index--; this.render(); }
     },
     finish() {
-      for (let i = 0; i < this.labels.length - 1; i++) {
-        if (!this.validateStep(i)) {
-          this.index = i;
-          this.render();
-          toast(`Fix step ${i + 1}: ${this.labels[i]}`, 'err');
-          return;
-        }
-      }
       const btn = $('#wz-next');
       if (btn) {
         btn.disabled = true;
@@ -874,36 +759,8 @@
       ).join('');
     },
     renderReview() {
-      const wrap = $('#wz-review'); if (!wrap) return;
-      const ful = root.querySelector('input[name="fulfillment"]:checked')?.value || '';
-      const fulLabel = ful === 'ship' ? 'Ship from supplier' : ful === 'pickup' ? 'Campus pickup' : ful === 'digital' ? 'Digital delivery' : '';
-      const rows = [
-        { step: 0, key: 'Full name', val: $('#wz-fullName')?.value.trim() || '' },
-        { step: 1, key: 'Business', val: $('#wz-businessName')?.value.trim() || '' },
-        { step: 2, key: 'Phone', val: $('#wz-phone')?.value ? '+233 ' + $('#wz-phone').value : '' },
-        { step: 3, key: 'Password', val: $('#wz-password')?.value ? '••••••••' : '' },
-        { step: 4, key: 'Category', val: $('#wz-category')?.value || '' },
-        { step: 5, key: 'Product', val: $('#wz-productName')?.value.trim() || '' },
-        { step: 5, key: 'Price', val: $('#wz-basePrice')?.value ? 'GHS ' + $('#wz-basePrice').value : '' },
-        { step: 5, key: 'Stock', val: $('#wz-simpleStock')?.value ? $('#wz-simpleStock').value + ' units' : '' },
-        { step: 6, key: 'Description', val: $('#wz-productDesc')?.value.trim() || '' },
-        { step: 6, key: 'Photos', val: photo.files.length ? photo.files.length + ' attached' : '' },
-        { step: 7, key: 'Delivery', val: fulLabel },
-      ];
-      wrap.innerHTML = rows.map(({ step, key, val }) => `
-        <div class="ch-review__row">
-          <span class="ch-review__key">${escapeHtml(key)}</span>
-          <span class="ch-review__val"${val ? '' : ' data-empty="true"'}>${escapeHtml(val || 'Not set')}</span>
-          <button class="ch-review__edit" type="button" data-edit-step="${step}">Edit</button>
-        </div>
-      `).join('');
-
-      $$('.ch-review__edit', wrap).forEach(btn => {
-        btn.addEventListener('click', () => {
-          const s = Number(btn.dataset.editStep);
-          if (!isNaN(s)) { wizard.index = s; wizard.render(); }
-        });
-      });
+      store.save();
+      window.location.href = `supplier-preview.html?draft=${Date.now()}`;
     },
     restart() {
       if (!confirm('Clear all answers and start over?')) return;
@@ -912,7 +769,6 @@
         if (el.type === 'radio' || el.type === 'checkbox') el.checked = false;
         else el.value = '';
       });
-      $$('.ch-field', root).forEach(f => delete f.dataset.invalid);
       $$('.ch-otp__input', root).forEach(i => delete i.dataset.filled);
       photo.clear();
       store.clear();
@@ -937,7 +793,6 @@
       const inputs = $$('#wz-otp .ch-otp__input', root);
       inputs.forEach((inp, i) => {
         inp.addEventListener('input', () => {
-          inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
           inp.dataset.filled = String(!!inp.value);
           if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
         });
@@ -948,7 +803,7 @@
         });
         inp.addEventListener('paste', (e) => {
           e.preventDefault();
-          const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+          const text = (e.clipboardData || window.clipboardData).getData('text');
           if (!text) return;
           const digits = text.slice(0, inputs.length).split('');
           digits.forEach((d, di) => {
@@ -962,20 +817,12 @@
         });
       });
       $('#wz-resend')?.addEventListener('click', () => this.resend());
-      $('#wz-phone')?.addEventListener('input', (e) => {
-        const digits = e.target.value.replace(/\D/g, '').slice(0, 9);
-        const formatted = digits.length > 5 ? `${digits.slice(0,2)} ${digits.slice(2,5)} ${digits.slice(5)}`
-          : digits.length > 2 ? `${digits.slice(0,2)} ${digits.slice(2)}`
-          : digits;
-        e.target.value = formatted;
-      });
     },
     resend() {
       const btn = $('#wz-resend'), hint = $('#wz-resend-hint');
       if (!btn) return;
       btn.disabled = true;
-      const phone = $('#wz-phone')?.value.replace(/\D/g, '') || '';
-      toast(phone.length === 9 ? `Code sent to +233 ${phone.slice(0,2)} ${phone.slice(2,5)} ${phone.slice(5)}` : 'Enter a phone number first');
+      toast('A new code has been requested.');
       let sec = 30;
       if (hint) { hint.hidden = false; hint.textContent = `Resend in ${sec}s`; }
       const timer = setInterval(() => {
@@ -1012,26 +859,15 @@
       });
     },
     handle(files) {
-      const errors = [];
       const accepted = [];
       for (const f of files) {
-        if (accepted.length >= MAX_PHOTOS - this.files.length) {
-          errors.push('Max ' + MAX_PHOTOS + ' photos'); break;
-        }
-        if (!ALLOWED_TYPES.includes(f.type)) {
-          errors.push(`${f.name}: unsupported type`); continue;
-        }
-        if (f.size > MAX_PHOTO_BYTES) {
-          errors.push(`${f.name}: over 5 MB`); continue;
-        }
         accepted.push(f);
       }
       if (accepted.length) {
-        this.files = [...this.files, ...accepted].slice(0, MAX_PHOTOS);
+        this.files = [...this.files, ...accepted];
         this.render();
         toast(`${accepted.length} photo${accepted.length > 1 ? 's' : ''} added`);
       }
-      if (errors.length) toast(errors[0], 'err');
     },
     remove(idx) {
       this.files.splice(idx, 1);
@@ -1075,27 +911,6 @@
       const val = root.querySelector('input[name="fulfillment"]:checked')?.value;
       const dateField = $('#wz-date-field');
       if (dateField) dateField.style.display = (val === 'ship' || val === 'pickup') ? 'flex' : 'none';
-      const err = $('#wz-fulfillment-error');
-      if (err && val) err.style.display = 'none';
-    }
-  };
-
-  /* ---------- PASSWORD STRENGTH ---------- */
-  const pwStrength = {
-    init() {
-      const input = $('#wz-password'), hint = $('#wz-pw-strength');
-      if (!input || !hint) return;
-      input.addEventListener('input', () => {
-        const v = input.value;
-        if (!v) { hint.textContent = 'Use 8+ characters with at least one number.'; hint.style.color = ''; return; }
-        const hasLen = v.length >= 8;
-        const hasNum = /\d/.test(v);
-        const hasLetter = /[a-zA-Z]/.test(v);
-        const hasSpecial = /[^a-zA-Z0-9]/.test(v);
-        if (hasLen && hasNum && hasLetter && hasSpecial) { hint.textContent = 'Strong password'; hint.style.color = 'var(--ok)'; }
-        else if (hasLen && hasNum && hasLetter) { hint.textContent = 'Good password'; hint.style.color = 'var(--blue-dark)'; }
-        else { hint.textContent = 'Weak — add ' + (!hasLen ? 'more characters' : '') + (!hasNum ? (hasLen ? '' : ' and ') + 'a number' : ''); hint.style.color = 'var(--warn)'; }
-      });
     }
   };
 
@@ -1134,7 +949,6 @@
       otp.init();
       photo.init();
       fulfillment.init();
-      pwStrength.init();
       descCounter.init();
     } catch (err) {
       console.error('Wizard boot failed:', err);

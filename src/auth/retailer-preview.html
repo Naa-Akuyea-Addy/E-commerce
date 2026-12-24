@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusHub — Retailer store review">
+  <title>Review your store · CampusHub Retailer</title>
+
+  <!-- ============================================================
+       STYLES
+       ============================================================ -->
+  <style>
+    /* 1. DESIGN TOKENS */
+    :root{
+      --ink:#011b33; --ink-2:#3b4b5b; --ink-3:#6b7c8f;
+      --line:#e3e8ee; --line-strong:#cfd7e0;
+      --surface:#fff; --surface-2:#f7f9fb; --surface-3:#eef2f6;
+      --blue:#0ba4db; --blue-dark:#0990c2; --blue-50:#e9f7fd; --blue-100:#cdeefa;
+      --ok:#0f9d58; --ok-50:#e8f6ee; --ok-200:#b8e3c9; --ok-dark:#0b6b3f;
+      --warn:#b25e09; --warn-50:#fff6e8; --warn-200:#fde68a;
+      --err:#d92d20; --err-50:#fef2f1; --err-200:#f3c6c2;
+      --radius:10px; --radius-lg:16px;
+      --shadow-sm:0 1px 2px rgba(1,27,51,.04);
+      --shadow-md:0 6px 18px rgba(1,27,51,.10);
+      --shadow-lg:0 24px 60px rgba(1,27,51,.18);
+      --font:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+      --ease:cubic-bezier(.16,1,.3,1);
+    }
+
+    /* 2. RESET & BASE */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      min-height:100vh;background:#f4f6f9;color:var(--ink);
+      font-family:var(--font);font-size:14px;line-height:1.55;
+      padding:28px 20px 64px;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+    input,select,textarea{font:inherit;color:inherit}
+    img,svg{display:block;max-width:100%}
+    :focus{outline:none}
+    :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+    [hidden]{display:none!important}
+
+    /* 3. LAYOUT SHELL */
+    .rv-shell{width:100%;max-width:1120px;margin:0 auto}
+    .rv-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 360px;
+      gap:20px;
+      align-items:start;
+    }
+    @media(max-width:940px){ .rv-grid{grid-template-columns:1fr} }
+    .rv-col-left{display:grid;gap:20px;min-width:0}
+
+    .rv-card{
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:var(--radius-lg);box-shadow:var(--shadow-md);
+      overflow:hidden;
+    }
+    .rv-card--hero{box-shadow:var(--shadow-lg)}
+
+    /* 4. TOP BAR */
+    .rv-top{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+    .rv-brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+    .rv-brand__logo{
+      width:28px;height:28px;border-radius:8px;
+      background:var(--ink);color:#fff;
+      display:grid;place-items:center;font-size:12px;font-weight:700;
+    }
+    .rv-brand__tag{
+      font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+      color:var(--blue-dark);background:var(--blue-50);
+      border:1px solid var(--blue-100);padding:2px 6px;border-radius:5px;
+    }
+    .rv-top__spacer{flex:1}
+    .rv-back{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:12.5px;font-weight:600;color:var(--ink-2);
+      padding:8px 12px;border-radius:9px;
+      transition:background .14s,color .14s;
+    }
+    .rv-back:hover{background:var(--surface-3);color:var(--ink)}
+    .rv-back svg{width:14px;height:14px}
+
+    /* 5. PROFILE STRIP */
+    .rv-profile{
+      display:flex;align-items:center;gap:14px;
+      padding:20px 24px;border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg,#fbfcfd,var(--surface));
+    }
+    .rv-avatar{
+      width:56px;height:56px;border-radius:50%;flex-shrink:0;
+      background:var(--ink);color:#fff;display:grid;place-items:center;
+      font-size:19px;font-weight:700;letter-spacing:-.02em;
+      box-shadow:0 0 0 3px var(--surface),0 0 0 4.5px var(--line);
+      overflow:hidden;position:relative;
+    }
+    .rv-avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .rv-avatar__fallback{
+      position:absolute;inset:0;display:grid;place-items:center;
+      background:var(--ink);color:#fff;font-size:19px;font-weight:700;
+    }
+    .rv-profile__body{flex:1;min-width:0}
+    .rv-profile__name{
+      font-size:17px;font-weight:700;letter-spacing:-.01em;
+      display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    }
+    .rv-verified{
+      display:inline-flex;align-items:center;gap:3px;
+      font-size:10px;font-weight:700;color:var(--ok-dark);
+      background:var(--ok-50);border:1px solid var(--ok-200);
+      padding:1px 6px;border-radius:999px;white-space:nowrap;
+    }
+    .rv-verified svg{width:9px;height:9px}
+    .rv-profile__biz{
+      font-size:12.5px;color:var(--ink-3);
+      display:flex;align-items:center;gap:5px;margin-top:1px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .rv-profile__biz svg{width:12px;height:12px;flex-shrink:0}
+    .rv-profile__phone{
+      font-size:11.5px;color:var(--ink-3);font-family:var(--mono);margin-top:4px;
+    }
+    .rv-profile__edit{
+      font-size:11.5px;font-weight:600;color:var(--blue);
+      padding:6px 10px;border-radius:8px;flex-shrink:0;
+      display:inline-flex;align-items:center;gap:5px;
+      transition:background .14s;
+    }
+    .rv-profile__edit:hover{background:var(--blue-50)}
+    .rv-profile__edit svg{width:12px;height:12px}
+
+    /* 6. STOREFRONT HERO */
+    .rv-hero{padding:24px}
+    @media(max-width:600px){ .rv-hero{padding:18px} }
+
+    .rv-hero__top{
+      display:flex;align-items:flex-start;justify-content:space-between;
+      gap:12px;margin-bottom:18px;
+    }
+    .rv-hero__meta{flex:1;min-width:0}
+    .rv-hero__cat{
+      display:inline-flex;align-items:center;gap:5px;
+      font-size:10.5px;font-weight:700;text-transform:uppercase;
+      letter-spacing:.06em;color:var(--blue);
+      background:var(--blue-50);border:1px solid var(--blue-100);
+      padding:4px 9px;border-radius:999px;
+    }
+    .rv-hero__cat svg{width:11px;height:11px}
+    .rv-hero__title{
+      font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25;
+      margin-top:10px;
+    }
+    .rv-hero__sub{
+      display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+      margin-top:8px;font-size:12px;color:var(--ink-3);
+    }
+    .rv-hero__sub .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong)}
+    .rv-hero__desc{
+      font-size:13.5px;color:var(--ink-2);line-height:1.65;
+      white-space:pre-wrap;word-break:break-word;max-width:640px;margin-top:14px;
+    }
+
+    /* 7. META STRIP */
+    .rv-meta{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      margin-top:20px;border:1px solid var(--line);border-radius:12px;
+      overflow:hidden;background:var(--surface-2);
+    }
+    @media(max-width:560px){ .rv-meta{grid-template-columns:1fr} }
+    .rv-meta__cell{padding:13px 15px;border-right:1px solid var(--line)}
+    .rv-meta__cell:last-child{border-right:none}
+    @media(max-width:560px){
+      .rv-meta__cell{border-right:none;border-bottom:1px solid var(--line)}
+      .rv-meta__cell:last-child{border-bottom:none}
+    }
+    .rv-meta__label{
+      font-size:10.5px;font-weight:600;text-transform:uppercase;
+      letter-spacing:.05em;color:var(--ink-3);margin-bottom:3px;
+    }
+    .rv-meta__value{
+      font-size:16px;font-weight:700;color:var(--ink);
+      font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:3px;
+      word-break:break-word;
+    }
+    .rv-meta__value .cur{font-size:11px;font-weight:600;color:var(--ink-3)}
+
+    /* 8. SIDEBAR */
+    .rv-side{display:grid;gap:16px;position:sticky;top:20px}
+    @media(max-width:940px){ .rv-side{position:static} }
+    .rv-side__card{padding:18px 20px}
+    .rv-side__head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+    .rv-side__title{
+      font-size:11px;font-weight:700;text-transform:uppercase;
+      letter-spacing:.06em;color:var(--ink-2);
+    }
+    .rv-side__count{font-size:10.5px;color:var(--ink-3);margin-left:auto}
+    .rv-kv{
+      display:flex;align-items:flex-start;justify-content:space-between;
+      gap:12px;padding:9px 0;border-bottom:1px solid var(--line);
+      font-size:12.5px;
+    }
+    .rv-kv:first-child{padding-top:0}
+    .rv-kv:last-child{border-bottom:none;padding-bottom:0}
+    .rv-kv__key{color:var(--ink-3);flex-shrink:0}
+    .rv-kv__val{
+      color:var(--ink);font-weight:600;text-align:right;
+      word-break:break-word;flex:1;
+    }
+    .rv-kv__val--mask{letter-spacing:.12em;color:var(--ink-2)}
+
+    /* 9. READINESS CHECKLIST */
+    .rv-checks{display:grid;gap:8px}
+    .rv-check{
+      display:flex;align-items:flex-start;gap:9px;
+      padding:10px 12px;border-radius:10px;font-size:12px;
+      border:1px solid var(--line-strong);background:var(--surface-2);
+      color:var(--ink-2);
+    }
+    .rv-check__icon{
+      width:18px;height:18px;border-radius:50%;flex-shrink:0;
+      display:grid;place-items:center;margin-top:1px;
+    }
+    .rv-check__icon svg{width:11px;height:11px}
+    .rv-check--ok{background:var(--ok-50);border-color:var(--ok-200);color:var(--ok-dark)}
+    .rv-check--ok .rv-check__icon{background:var(--ok);color:#fff}
+    .rv-check--warn{background:var(--warn-50);border-color:var(--warn-200);color:var(--warn)}
+    .rv-check--warn .rv-check__icon{background:var(--warn);color:#fff}
+    .rv-check__body{flex:1;min-width:0;line-height:1.4}
+    .rv-check__title{font-weight:600;display:block}
+    .rv-check__hint{font-size:11px;opacity:.85;margin-top:1px;display:block}
+    .rv-check__edit{
+      font-size:10.5px;font-weight:700;color:inherit;
+      padding:2px 7px;border-radius:5px;flex-shrink:0;
+      background:rgba(0,0,0,.06);
+    }
+    .rv-check__edit:hover{background:rgba(0,0,0,.12)}
+
+    /* 10. ALL-FIELDS TABLE */
+    .rv-fields{
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:var(--radius-lg);box-shadow:var(--shadow-md);
+      overflow:hidden;
+    }
+    .rv-fields__head{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+      padding:16px 20px;border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg,#fbfcfd,var(--surface));
+    }
+    .rv-fields__title{
+      font-size:12px;font-weight:700;text-transform:uppercase;
+      letter-spacing:.06em;color:var(--ink-2);
+    }
+    .rv-fields__count{
+      font-size:10.5px;color:var(--ink-3);
+      background:var(--surface-3);padding:2px 8px;border-radius:999px;
+      font-variant-numeric:tabular-nums;
+    }
+    .rv-fields__spacer{flex:1}
+
+    .rv-search{
+      display:flex;align-items:center;gap:6px;
+      background:var(--surface);border:1px solid var(--line-strong);
+      border-radius:9px;padding:0 10px;height:34px;
+      transition:border-color .14s,box-shadow .14s;
+    }
+    .rv-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)}
+    .rv-search svg{width:13px;height:13px;color:var(--ink-3);flex-shrink:0}
+    .rv-search input{
+      border:none;background:none;font-size:12.5px;
+      width:150px;height:100%;color:var(--ink);
+    }
+    .rv-search input::placeholder{color:var(--ink-3)}
+    .rv-search__clear{
+      width:18px;height:18px;border-radius:50%;
+      display:grid;place-items:center;color:var(--ink-3);
+      transition:background .14s;
+    }
+    .rv-search__clear:hover{background:var(--surface-3);color:var(--ink)}
+    .rv-search__clear svg{width:10px;height:10px}
+
+    .rv-filters{
+      display:flex;gap:4px;background:var(--surface-3);
+      border-radius:9px;padding:3px;
+    }
+    .rv-filter{
+      font-size:11px;font-weight:600;color:var(--ink-2);
+      padding:5px 10px;border-radius:7px;
+      transition:background .14s,color .14s;
+    }
+    .rv-filter:hover{color:var(--ink)}
+    .rv-filter[data-active="true"]{
+      background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);
+    }
+    .rv-filter__count{
+      font-size:9.5px;font-weight:700;margin-left:4px;
+      color:var(--ink-3);font-variant-numeric:tabular-nums;
+    }
+    .rv-filter[data-active="true"] .rv-filter__count{color:var(--blue-dark)}
+
+    .rv-toggle{
+      display:inline-flex;align-items:center;gap:5px;
+      font-size:11px;font-weight:600;color:var(--ink-2);
+      padding:6px 10px;border-radius:8px;transition:background .14s;
+    }
+    .rv-toggle:hover{background:var(--surface-3)}
+    .rv-toggle svg{width:12px;height:12px}
+    .rv-toggle[data-on="true"]{color:var(--blue);background:var(--blue-50)}
+
+    .rv-table-wrap{overflow-x:auto}
+    .rv-table{width:100%;border-collapse:collapse;font-size:12.5px}
+    .rv-table thead th{
+      text-align:left;font-size:10px;font-weight:700;
+      text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);
+      padding:10px 16px;background:var(--surface-2);
+      border-bottom:1px solid var(--line);white-space:nowrap;
+      position:sticky;top:0;z-index:1;
+    }
+    .rv-table thead th:last-child{text-align:right}
+
+    .rv-group td{
+      padding:8px 16px;background:var(--surface-2);
+      border-bottom:1px solid var(--line);
+      font-size:10.5px;font-weight:700;text-transform:uppercase;
+      letter-spacing:.06em;color:var(--ink-2);
+    }
+    .rv-group__inner{display:flex;align-items:center;gap:8px}
+    .rv-group__num{
+      width:18px;height:18px;border-radius:50%;
+      background:var(--ink);color:#fff;font-size:9.5px;font-weight:700;
+      display:grid;place-items:center;flex-shrink:0;
+    }
+    .rv-group__count{
+      font-size:9.5px;font-weight:600;color:var(--ink-3);
+      margin-left:auto;text-transform:none;letter-spacing:0;
+      font-variant-numeric:tabular-nums;
+    }
+
+    .rv-row{transition:background .12s}
+    .rv-row:hover{background:var(--surface-2)}
+    .rv-row td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+    .rv-row:last-child td{border-bottom:none}
+
+    .rv-cell-field{width:200px}
+    .rv-field{display:flex;align-items:flex-start;gap:8px}
+    .rv-field__icon{
+      width:28px;height:28px;border-radius:8px;flex-shrink:0;
+      background:var(--surface-3);color:var(--ink-2);
+      display:grid;place-items:center;margin-top:1px;
+    }
+    .rv-field__icon svg{width:14px;height:14px}
+    .rv-field__body{min-width:0}
+    .rv-field__label{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.3}
+    .rv-field__key{
+      font-family:var(--mono);font-size:10.5px;color:var(--ink-3);
+      margin-top:2px;display:block;
+    }
+    .rv-field__req{color:var(--blue);font-weight:700;font-size:10px;margin-left:3px}
+
+    .rv-cell-val{min-width:0}
+    .rv-val{display:flex;align-items:flex-start;gap:8px}
+    .rv-val__text{
+      font-size:13px;font-weight:500;color:var(--ink);
+      line-height:1.45;word-break:break-word;overflow-wrap:anywhere;
+      flex:1;min-width:0;
+    }
+    .rv-val__text[data-empty="true"]{color:var(--ink-3);font-style:italic;font-weight:400}
+    .rv-val__text--mask{letter-spacing:.14em;color:var(--ink-2)}
+    .rv-val__text--multi{
+      white-space:pre-wrap;font-weight:400;font-size:12.5px;
+      max-height:72px;overflow:hidden;position:relative;
+    }
+    .rv-val__text--multi[data-expanded="true"]{max-height:none}
+    .rv-val__text--multi:not([data-expanded="true"])::after{
+      content:"";position:absolute;inset:auto 0 0 0;height:24px;
+      background:linear-gradient(transparent,var(--surface));pointer-events:none;
+    }
+    .rv-row:hover .rv-val__text--multi:not([data-expanded="true"])::after{
+      background:linear-gradient(transparent,var(--surface-2));
+    }
+    .rv-val__expand{
+      font-size:10px;font-weight:700;color:var(--blue);
+      padding:2px 6px;border-radius:5px;flex-shrink:0;white-space:nowrap;
+    }
+    .rv-val__expand:hover{background:var(--blue-50)}
+    .rv-val__copy{
+      width:24px;height:24px;border-radius:6px;flex-shrink:0;
+      display:grid;place-items:center;color:var(--ink-3);
+      transition:background .14s,color .14s;
+    }
+    .rv-val__copy:hover{background:var(--surface-3);color:var(--ink)}
+    .rv-val__copy svg{width:12px;height:12px}
+    .rv-val__copy[data-copied="true"]{color:var(--ok)}
+    .rv-val__sub{
+      font-family:var(--mono);font-size:10.5px;color:var(--ink-3);
+      margin-top:3px;display:block;
+    }
+
+    .rv-cell-type{width:120px}
+    .rv-type{
+      display:inline-flex;align-items:center;gap:4px;
+      font-size:9.5px;font-weight:700;text-transform:uppercase;
+      letter-spacing:.05em;padding:3px 7px;border-radius:5px;
+      background:var(--surface-3);color:var(--ink-2);white-space:nowrap;
+    }
+    .rv-type svg{width:10px;height:10px}
+    .rv-type--text{background:#eef2f6;color:#3b4b5b}
+    .rv-type--tel{background:#e9f7fd;color:#0990c2}
+    .rv-type--password{background:#fef2f1;color:#d92d20}
+    .rv-type--select{background:#fff6e8;color:#b25e09}
+    .rv-type--textarea{background:#f3e8fd;color:#6b21a8}
+    .rv-type--file{background:#e8f6ee;color:#0b6b3f}
+
+    .rv-cell-status{width:120px;text-align:right}
+    .rv-status{
+      display:inline-flex;align-items:center;gap:4px;
+      font-size:10.5px;font-weight:700;
+      padding:3px 8px;border-radius:999px;white-space:nowrap;
+    }
+    .rv-status svg{width:10px;height:10px}
+    .rv-status--ok{background:var(--ok-50);color:var(--ok-dark);border:1px solid var(--ok-200)}
+    .rv-status--warn{background:var(--warn-50);color:var(--warn);border:1px solid var(--warn-200)}
+    .rv-status--err{background:var(--err-50);color:var(--err);border:1px solid var(--err-200)}
+    .rv-status--muted{background:var(--surface-3);color:var(--ink-3);border:1px solid var(--line-strong)}
+
+    .rv-cell-action{width:90px;text-align:right}
+    .rv-edit{
+      display:inline-flex;align-items:center;gap:4px;
+      font-size:10.5px;font-weight:700;color:var(--blue);
+      padding:4px 9px;border-radius:6px;
+      transition:background .14s;white-space:nowrap;
+    }
+    .rv-edit:hover{background:var(--blue-50)}
+    .rv-edit svg{width:10px;height:10px}
+
+    .rv-table__empty{padding:40px 20px;text-align:center;color:var(--ink-3)}
+    .rv-table__empty svg{width:32px;height:32px;margin:0 auto 10px;opacity:.6}
+    .rv-table__empty-title{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:3px}
+    .rv-table__empty-hint{font-size:11.5px}
+
+    .rv-fields__foot{
+      display:flex;align-items:center;gap:8px;
+      padding:10px 20px;border-top:1px solid var(--line);
+      background:var(--surface-2);font-size:11px;color:var(--ink-3);
+    }
+    .rv-fields__foot svg{width:12px;height:12px;flex-shrink:0}
+    .rv-fields__foot strong{color:var(--ink-2);font-weight:600}
+
+    /* 11. ACTION BAR */
+    .rv-actionbar{
+      margin-top:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:var(--radius-lg);box-shadow:var(--shadow-md);
+      padding:16px 22px;
+      position:sticky;bottom:12px;z-index:5;
+    }
+    .rv-actionbar__note{
+      font-size:11.5px;color:var(--ink-3);
+      display:flex;align-items:center;gap:5px;
+    }
+    .rv-actionbar__note svg{width:12px;height:12px;flex-shrink:0}
+    .rv-actionbar__spacer{flex:1}
+    .rv-actionbar__status{
+      display:inline-flex;align-items:center;gap:5px;
+      font-size:11.5px;font-weight:600;
+      padding:5px 10px;border-radius:999px;
+    }
+    .rv-actionbar__status--ok{background:var(--ok-50);color:var(--ok-dark);border:1px solid var(--ok-200)}
+    .rv-actionbar__status--warn{background:var(--warn-50);color:var(--warn);border:1px solid var(--warn-200)}
+    .rv-actionbar__status svg{width:11px;height:11px}
+
+    /* 12. BUTTONS */
+    .rv-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      font-size:14px;font-weight:600;padding:0 20px;height:46px;
+      border-radius:11px;border:1.5px solid var(--line-strong);
+      background:var(--surface);color:var(--ink);white-space:nowrap;
+      transition:background .14s,border-color .14s,transform .08s;
+    }
+    .rv-btn:hover{background:var(--surface-2);border-color:#b9c4d0}
+    .rv-btn:active{transform:translateY(.5px)}
+    .rv-btn svg{width:15px;height:15px}
+    .rv-btn--primary{
+      background:var(--blue);border-color:var(--blue);color:#fff;
+      box-shadow:0 1px 2px rgba(11,164,219,.25);
+    }
+    .rv-btn--primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+    .rv-btn--ghost{background:transparent;border-color:transparent;color:var(--ink-2);padding:0 14px}
+    .rv-btn--ghost:hover{background:var(--surface-3);color:var(--ink)}
+    .rv-btn--sm{height:36px;padding:0 14px;font-size:12.5px}
+    .rv-btn[disabled]{opacity:.45;cursor:not-allowed}
+    .rv-btn--loading{position:relative;color:transparent!important}
+    .rv-btn--loading::after{
+      content:"";position:absolute;width:16px;height:16px;border-radius:50%;
+      border:2px solid rgba(255,255,255,.4);border-top-color:#fff;
+      animation:rv-spin .7s linear infinite;
+    }
+    @keyframes rv-spin{to{transform:rotate(360deg)}}
+
+    /* 13. TOASTS */
+    .rv-toasts{
+      position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+      z-index:120;display:grid;gap:6px;pointer-events:none;
+      width:max-content;max-width:90vw;
+    }
+    .rv-toast{
+      display:flex;align-items:center;gap:7px;
+      background:var(--ink);color:#fff;
+      padding:9px 14px;border-radius:9px;
+      font-size:12.5px;font-weight:500;
+      box-shadow:var(--shadow-md);
+      transform:translateY(40px);opacity:0;
+      transition:transform .28s var(--ease),opacity .28s;
+    }
+    .rv-toast[data-show="true"]{transform:translateY(0);opacity:1}
+    .rv-toast svg{width:14px;height:14px;color:#7ee0a8;flex-shrink:0}
+    .rv-toast--err svg{color:#ff8a80}
+
+    /* 14. RESPONSIVE & MOTION */
+    @media(max-width:900px){
+      .rv-cell-type{display:none}
+      .rv-table thead th:nth-child(3){display:none}
+    }
+    @media(max-width:640px){
+      .rv-table thead{display:none}
+      .rv-table,.rv-table tbody,.rv-table tr,.rv-table td{display:block}
+      .rv-row{padding:12px 16px;border-bottom:1px solid var(--line)}
+      .rv-row td{padding:4px 0;border:none}
+      .rv-cell-field,.rv-cell-val,.rv-cell-status,.rv-cell-action{width:auto;text-align:left}
+      .rv-cell-status{margin-top:6px}
+      .rv-cell-action{margin-top:6px;text-align:left}
+      .rv-group td{padding:10px 16px}
+      .rv-val__text--multi{max-height:none}
+    }
+    @media print{
+      body{background:#fff;padding:0}
+      .rv-top,.rv-actionbar,.rv-toasts{display:none!important}
+      .rv-card,.rv-fields{box-shadow:none;border-color:#ddd}
+      .rv-side{position:static}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+      html{scroll-behavior:auto}
+    }
+  .rv-profile__edit,.rv-btn[data-edit-step],.rv-check__edit,.rv-edit,#rv-edit-all{display:none!important}
+  </style>
+</head>
+
+<body>
+<div class="rv-shell">
+
+  <!-- ============================================================
+       TOP BAR
+       ============================================================ -->
+  <header class="rv-top">
+    <div class="rv-brand">
+      <div class="rv-brand__logo" aria-hidden="true">C</div>
+      CampusHub
+      <span class="rv-brand__tag">Retailer</span>
+    </div>
+    <span class="rv-top__spacer"></span>
+    <button class="rv-back" type="button" id="rv-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to wizard
+    </button>
+  </header>
+
+  <!-- ============================================================
+       MAIN GRID
+       ============================================================ -->
+  <div class="rv-grid">
+
+    <!-- ----------------------------------------------------------
+         LEFT COLUMN — storefront hero + all-fields section
+         ---------------------------------------------------------- -->
+    <div class="rv-col-left">
+
+      <!-- Storefront hero card -->
+      <main class="rv-card rv-card--hero" aria-labelledby="rv-store-title">
+
+        <!-- Profile strip -->
+        <div class="rv-profile">
+          <div class="rv-avatar" id="rv-avatar" aria-hidden="true">
+            <span class="rv-avatar__fallback" id="rv-avatar-fallback">AM</span>
+            <img id="rv-avatar-img" alt="" src="" onerror="this.style.display='none'">
+          </div>
+          <div class="rv-profile__body">
+            <div class="rv-profile__name">
+              <span id="rv-profile-name">—</span>
+              <span class="rv-verified" id="rv-verified" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"
+                     stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified
+              </span>
+            </div>
+            <div class="rv-profile__biz">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <line x1="7" y1="9" x2="17" y2="9"/>
+                <line x1="7" y1="13" x2="13" y2="13"/>
+              </svg>
+              <span id="rv-profile-biz">—</span>
+            </div>
+            <div class="rv-profile__phone" id="rv-profile-phone"></div>
+          </div>
+          <button class="rv-profile__edit" type="button" data-edit-step="0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            Edit profile
+          </button>
+        </div>
+
+        <!-- Hero -->
+        <div class="rv-hero">
+          <div class="rv-hero__top">
+            <div class="rv-hero__meta">
+              <span class="rv-hero__cat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                  <line x1="7" y1="7" x2="7.01" y2="7"/>
+                </svg>
+                <span id="rv-hero-cat-text">Campus not set</span>
+              </span>
+              <h1 class="rv-hero__title" id="rv-store-title">Untitled store</h1>
+              <div class="rv-hero__sub" id="rv-hero-sub"></div>
+            </div>
+            <button class="rv-btn rv-btn--sm" type="button" data-edit-step="5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+              Edit
+            </button>
+          </div>
+
+          <p class="rv-hero__desc" id="rv-hero-desc"></p>
+
+          <div class="rv-meta">
+            <div class="rv-meta__cell">
+              <div class="rv-meta__label">Store handle</div>
+              <div class="rv-meta__value" id="rv-meta-handle" style="font-size:15px"></div>
+            </div>
+            <div class="rv-meta__cell">
+              <div class="rv-meta__label">Campus</div>
+              <div class="rv-meta__value" id="rv-meta-campus" style="font-size:15px"></div>
+            </div>
+            <div class="rv-meta__cell">
+              <div class="rv-meta__label">Hall / residence</div>
+              <div class="rv-meta__value" id="rv-meta-hall" style="font-size:15px"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- All wizard fields (now inside left column) -->
+      <section class="rv-fields" aria-labelledby="rv-fields-title">
+        <div class="rv-fields__head">
+          <span class="rv-fields__title" id="rv-fields-title">All wizard fields</span>
+          <span class="rv-fields__count" id="rv-fields-count">—</span>
+          <span class="rv-fields__spacer"></span>
+
+          <div class="rv-filters" role="tablist" aria-label="Filter fields">
+            <button class="rv-filter" type="button" data-filter="all" data-active="true" role="tab" aria-selected="true">
+              All <span class="rv-filter__count" data-count="all">0</span>
+            </button>
+            <button class="rv-filter" type="button" data-filter="filled" role="tab" aria-selected="false">
+              Filled <span class="rv-filter__count" data-count="filled">0</span>
+            </button>
+            <button class="rv-filter" type="button" data-filter="empty" role="tab" aria-selected="false">
+              Missing <span class="rv-filter__count" data-count="empty">0</span>
+            </button>
+          </div>
+
+          <label class="rv-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="rv-search-input" placeholder="Search fields…"
+                   aria-label="Search fields" autocomplete="off">
+            <button class="rv-search__clear" type="button" id="rv-search-clear" hidden aria-label="Clear search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                   stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </label>
+
+          <button class="rv-toggle" type="button" id="rv-toggle-raw" data-on="false" title="Show raw stored values">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+            Raw
+          </button>
+        </div>
+
+        <div class="rv-table-wrap">
+          <table class="rv-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Value</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Edit</th>
+              </tr>
+            </thead>
+            <tbody id="rv-fields-body"></tbody>
+          </table>
+        </div>
+
+        <div class="rv-fields__foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span id="rv-fields-foot-text">Every field from the retailer wizard is listed here.</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ----------------------------------------------------------
+         RIGHT COLUMN — sidebar only
+         ---------------------------------------------------------- -->
+    <aside class="rv-side">
+
+      <section class="rv-card rv-side__card" aria-labelledby="rv-account-title">
+        <div class="rv-side__head">
+          <span class="rv-side__title" id="rv-account-title">Retailer account</span>
+          <span class="rv-side__count">3 fields</span>
+        </div>
+        <div class="rv-kv">
+          <span class="rv-kv__key">Full name</span>
+          <span class="rv-kv__val" id="rv-acct-name">—</span>
+        </div>
+        <div class="rv-kv">
+          <span class="rv-kv__key">Phone</span>
+          <span class="rv-kv__val" id="rv-acct-phone">—</span>
+        </div>
+        <div class="rv-kv">
+          <span class="rv-kv__key">Password</span>
+          <span class="rv-kv__val" id="rv-acct-pw">—</span>
+        </div>
+      </section>
+
+      <section class="rv-card rv-side__card" aria-labelledby="rv-ready-title">
+        <div class="rv-side__head">
+          <span class="rv-side__title" id="rv-ready-title">Readiness</span>
+          <span class="rv-side__count" id="rv-ready-count">—</span>
+        </div>
+        <div class="rv-checks" id="rv-checks"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- ============================================================
+       ACTION BAR
+       ============================================================ -->
+  <div class="rv-actionbar">
+    <button class="rv-btn rv-btn--ghost" type="button" id="rv-edit-all">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+      Edit details
+    </button>
+    <span class="rv-actionbar__status" id="rv-actionbar-status"></span>
+    <span class="rv-actionbar__spacer"></span>
+    <span class="rv-actionbar__note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      Draft saved on this device
+    </span>
+    <button class="rv-btn rv-btn--primary" type="button" id="rv-publish">
+      <span id="rv-publish-label">Create my shop</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOASTS
+     ============================================================ -->
+<div class="rv-toasts" id="rv-toasts" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============================================================
+     SCRIPT
+     ============================================================ -->
+<script>
+(() => {
+  'use strict';
+
+  /* 1. CONFIG */
+  const CONFIG = {
+    wizardFile:  'signup-retailer.html',
+    storageKey:  'campushub.retailer.signup.v1',
+    useDummyData: false,
+  };
+
+  /* 2. DUMMY DRAFT */
+  const DUMMY_DRAFT = {
+    step: 7,
+    values: {
+      fullName:    'Ama Mensah',
+      phone:       '241112233',
+      campus:      'KNUST',
+      password:    'Str0ng!Pass2026',
+      handle:      'ama',
+      displayName: "Ama's Shop",
+      bio:         'Fast delivery to all KNUST halls. Phones, accessories, and hostel essentials.',
+      hall:        'Unity Hall',
+    },
+    avatarUrl: 'https://i.pravatar.cc/112?img=47',
+    verified: true,
+    updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+  };
+
+  /* 3. FIELD REGISTRY */
+  const STEP_GROUPS = [
+    { step: 0, title: 'About you' },
+    { step: 1, title: 'Verify your phone' },
+    { step: 2, title: 'Your campus' },
+    { step: 3, title: 'Secure your account' },
+    { step: 4, title: 'Your store link' },
+    { step: 5, title: 'Your storefront' },
+    { step: 6, title: 'Profile photo' },
+  ];
+
+  const FIELD_DEFS = [
+    { key: 'fullName',    label: 'Full name',        step: 0, type: 'text',     required: true,  icon: 'user' },
+    { key: 'phone',       label: 'Phone number',     step: 1, type: 'tel',      required: true,  icon: 'phone',
+      fmt: v => fmtPhone(v), sub: v => v ? `raw: ${String(v).replace(/\D/g, '')}` : '' },
+    { key: 'campus',      label: 'Campus',           step: 2, type: 'select',   required: true,  icon: 'tag' },
+    { key: 'password',    label: 'Password',         step: 3, type: 'password', required: true,  icon: 'lock', masked: true },
+    { key: 'handle',      label: 'Store handle',     step: 4, type: 'text',     required: true,  icon: 'at',
+      fmt: v => v ? '@' + String(v).replace(/^@/, '') : '',
+      sub: v => v ? `campushub.gh/shop/${String(v).replace(/^@/, '')}` : '' },
+    { key: 'displayName', label: 'Display name',     step: 5, type: 'text',     required: true,  icon: 'store' },
+    { key: 'bio',         label: 'Short bio',        step: 5, type: 'textarea', required: true,  icon: 'file-text', multiline: true },
+    { key: 'hall',        label: 'Hall / residence', step: 5, type: 'text',     required: false, icon: 'home' },
+  ];
+
+  /* 4. UTILITIES */
+  const $  = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  const escapeHtml = (s) => String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
+  const safeJSON = (s, fallback) => { try { return JSON.parse(s); } catch { return fallback; } };
+
+  const fmtPhone = (v) => {
+    const d = String(v || '').replace(/\D/g, '');
+    if (d.length !== 9) return v || '';
+    return `+233 ${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}`;
+  };
+
+  const timeAgo = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso); if (isNaN(d)) return '';
+    const sec = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (sec < 60) return 'just now';
+    const min = Math.floor(sec / 60);
+    if (min < 60) return `${min} minute${min === 1 ? '' : 's'} ago`;
+    const hr = Math.floor(min / 60);
+    if (hr < 24) return `${hr} hour${hr === 1 ? '' : 's'} ago`;
+    const day = Math.floor(hr / 24);
+    return `${day} day${day === 1 ? '' : 's'} ago`;
+  };
+
+  const initials = (name) => {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '?';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  };
+
+  /* 5. ICONS */
+  const ICONS = {
+    user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    tag:  '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+    at:   '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/>',
+    store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',
+    home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+    'file-text': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    photo:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    check:'<polyline points="20 6 9 17 4 12"/>',
+    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+    alert:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+    search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  };
+  const icon = (name, cls = '') =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round"${cls ? ` class="${cls}"` : ''}>${ICONS[name] || ''}</svg>`;
+
+  /* 6. TOAST */
+  const toast = (msg, type = 'ok') => {
+    const region = $('#rv-toasts'); if (!region) return;
+    const el = document.createElement('div');
+    el.className = 'rv-toast' + (type === 'err' ? ' rv-toast--err' : '');
+    el.setAttribute('role', type === 'err' ? 'alert' : 'status');
+    el.innerHTML = `${icon(type === 'err' ? 'alert' : 'check')}<span>${escapeHtml(msg)}</span>`;
+    region.appendChild(el);
+    requestAnimationFrame(() => el.setAttribute('data-show', 'true'));
+    setTimeout(() => { el.removeAttribute('data-show'); setTimeout(() => el.remove(), 300); }, 2600);
+  };
+
+  /* 7. DATA LOADING */
+  const loadDraft = () => {
+    if (CONFIG.useDummyData) return DUMMY_DRAFT;
+    const raw = safeJSON(localStorage.getItem(CONFIG.storageKey), null);
+    if (!raw || typeof raw !== 'object' || !raw.values) return null;
+    return raw;
+  };
+
+  /* 8. READINESS */
+  const checkReadiness = (draft) => {
+    const v = draft.values || {};
+    const checks = [
+      { ok: !!(v.fullName && v.fullName.trim().length >= 2),
+        title: 'Full name', hint: v.fullName ? v.fullName : 'Add your full name', step: 0 },
+      { ok: !!v.phone && /^\d{9}$/.test(String(v.phone).replace(/\D/g, '')),
+        title: 'Phone verified', hint: v.phone ? fmtPhone(v.phone) : 'Add a valid 9-digit phone', step: 1 },
+      { ok: !!v.campus,
+        title: 'Campus', hint: v.campus || 'Pick your campus', step: 2 },
+      { ok: !!(v.password && v.password.length >= 8 && /\d/.test(v.password)),
+        title: 'Password set', hint: v.password ? 'Strong password on file' : 'Use 8+ characters with a number', step: 3 },
+      { ok: !!(v.handle && /^[a-z0-9_]{3,20}$/.test(String(v.handle).replace(/^@/, '').toLowerCase())),
+        title: 'Store handle', hint: v.handle ? '@' + String(v.handle).replace(/^@/, '') : 'Pick a 3–20 char handle', step: 4 },
+      { ok: !!(v.displayName && v.displayName.trim().length >= 2),
+        title: 'Display name', hint: v.displayName || 'Name your storefront', step: 5 },
+      { ok: !!(v.bio && v.bio.trim().length >= 10),
+        title: 'Short bio', hint: v.bio ? `${v.bio.trim().length} characters` : 'Add at least 10 characters', step: 5 },
+    ];
+    const passed = checks.filter(c => c.ok).length;
+    return { checks, passed, total: checks.length, ready: passed === checks.length };
+  };
+
+  /* 9. STATE */
+  const state = {
+    draft: null,
+    rows: [],
+    filter: 'all',
+    query: '',
+    raw: false,
+    expanded: new Set(),
+  };
+  const setText = (el, text) => { if (el) el.textContent = text; };
+
+  /* 10. RENDERERS */
+  const renderProfile = (draft) => {
+    const v = draft.values || {};
+    setText($('#rv-avatar-fallback'), initials(v.fullName));
+    const img = $('#rv-avatar-img');
+    if (img && draft.avatarUrl) {
+      img.src = draft.avatarUrl;
+      img.style.display = '';
+      img.onerror = () => { img.style.display = 'none'; };
+    }
+    setText($('#rv-profile-name'), v.fullName || 'Your name');
+    setText($('#rv-profile-biz'), v.displayName || 'Storefront not named');
+
+    const phoneEl = $('#rv-profile-phone');
+    if (phoneEl) {
+      if (v.phone) { phoneEl.textContent = fmtPhone(v.phone); phoneEl.style.color = ''; phoneEl.style.fontStyle = ''; }
+      else { phoneEl.textContent = 'Phone not set'; phoneEl.style.color = 'var(--ink-3)'; phoneEl.style.fontStyle = 'italic'; }
+    }
+    const verified = $('#rv-verified');
+    if (verified) verified.hidden = !draft.verified;
+  };
+
+  const renderHero = (draft) => {
+    const v = draft.values || {};
+    setText($('#rv-hero-cat-text'), v.campus || 'Campus not set');
+    setText($('#rv-store-title'), v.displayName || 'Untitled store');
+
+    const desc = $('#rv-hero-desc');
+    if (desc) {
+      if (v.bio && v.bio.trim()) {
+        desc.textContent = v.bio.trim(); desc.style.color = ''; desc.style.fontStyle = '';
+      } else {
+        desc.textContent = 'No bio yet. Add a short description so buyers know what your shop sells.';
+        desc.style.color = 'var(--ink-3)'; desc.style.fontStyle = 'italic';
+      }
+    }
+
+    const sub = $('#rv-hero-sub');
+    if (sub) {
+      const handle = v.handle ? '@' + String(v.handle).replace(/^@/, '') : '';
+      const updated = draft.updatedAt ? `Updated ${timeAgo(draft.updatedAt)}` : '';
+      const items = [];
+      if (handle) items.push(`<span style="font-family:var(--mono)">${escapeHtml(handle)}</span>`);
+      if (v.campus) items.push(`<span>${escapeHtml(v.campus)}</span>`);
+      if (updated) items.push(`<span>${escapeHtml(updated)}</span>`);
+      sub.innerHTML = items.join('<span class="dot"></span>');
+    }
+
+    const handleEl = $('#rv-meta-handle');
+    if (handleEl) {
+      if (v.handle) handleEl.innerHTML = `<span style="font-family:var(--mono);font-size:14px">@${escapeHtml(String(v.handle).replace(/^@/, ''))}</span>`;
+      else { handleEl.textContent = 'Not set'; handleEl.style.cssText = 'color:var(--ink-3);font-style:italic'; }
+    }
+    const campusEl = $('#rv-meta-campus');
+    if (campusEl) {
+      if (v.campus) campusEl.textContent = v.campus;
+      else { campusEl.textContent = 'Not set'; campusEl.style.cssText = 'color:var(--ink-3);font-style:italic'; }
+    }
+    const hallEl = $('#rv-meta-hall');
+    if (hallEl) {
+      if (v.hall) hallEl.textContent = v.hall;
+      else { hallEl.textContent = 'Not set'; hallEl.style.cssText = 'color:var(--ink-3);font-style:italic'; }
+    }
+  };
+
+  const renderAccount = (draft) => {
+    const v = draft.values || {};
+    setText($('#rv-acct-name'), v.fullName || 'Not set');
+    setText($('#rv-acct-phone'), fmtPhone(v.phone) || 'Not set');
+    const pw = $('#rv-acct-pw');
+    if (pw) {
+      if (v.password) { pw.textContent = '••••••••'; pw.className = 'rv-kv__val rv-kv__val--mask'; }
+      else { pw.textContent = 'Not set'; pw.className = 'rv-kv__val'; }
+    }
+    ['#rv-acct-name', '#rv-acct-phone', '#rv-acct-pw'].forEach(sel => {
+      const el = $(sel); if (!el) return;
+      const empty = el.textContent === 'Not set';
+      el.style.color = empty ? 'var(--ink-3)' : '';
+      el.style.fontStyle = empty ? 'italic' : '';
+      el.style.fontWeight = empty ? '400' : '';
+    });
+  };
+
+  const renderReadiness = (draft) => {
+    const wrap = $('#rv-checks'); if (!wrap) return;
+    const { checks, passed, total } = checkReadiness(draft);
+    setText($('#rv-ready-count'), `${passed} / ${total} done`);
+
+    wrap.innerHTML = checks.map(c => `
+      <div class="rv-check ${c.ok ? 'rv-check--ok' : 'rv-check--warn'}">
+        <span class="rv-check__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            ${c.ok ? '<polyline points="20 6 9 17 4 12"/>' : '<line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'}
+          </svg>
+        </span>
+        <span class="rv-check__body">
+          <span class="rv-check__title">${escapeHtml(c.ok ? c.title : 'Missing: ' + c.title)}</span>
+          <span class="rv-check__hint">${escapeHtml(c.hint)}</span>
+        </span>
+        ${c.ok ? '' : `<button class="rv-check__edit" type="button" data-edit-step="${c.step}">Fix</button>`}
+      </div>`).join('');
+
+    wireEditButtons(wrap);
+
+    const statusEl = $('#rv-actionbar-status');
+    const publishBtn = $('#rv-publish');
+    const publishLabel = $('#rv-publish-label');
+
+    if (statusEl) {
+      if (passed === total) {
+        statusEl.className = 'rv-actionbar__status rv-actionbar__status--ok';
+        statusEl.innerHTML = `${icon('check')}<span>All fields complete</span>`;
+      } else {
+        statusEl.className = 'rv-actionbar__status rv-actionbar__status--warn';
+        statusEl.innerHTML = `${icon('alert')}<span>${total - passed} field${total - passed === 1 ? '' : 's'} missing</span>`;
+      }
+      statusEl.hidden = false;
+    }
+    if (publishBtn) {
+      publishBtn.disabled = passed !== total;
+      publishBtn.title = passed === total ? 'Create your shop' : `Complete: ${checks.filter(c => !c.ok).map(c => c.title).join(', ')}`;
+    }
+    if (publishLabel) {
+      publishLabel.textContent = passed === total ? 'Create my shop' : 'Complete required fields';
+    }
+  };
+
+  /* 11. TABLE */
+  const buildRows = (draft) => {
+    const v = draft.values || {};
+    const byStep = new Map();
+    FIELD_DEFS.forEach(def => {
+      if (!byStep.has(def.step)) byStep.set(def.step, []);
+      byStep.get(def.step).push(def);
+    });
+
+    const rows = [];
+    STEP_GROUPS.forEach(group => {
+      const defs = byStep.get(group.step);
+      if (!defs || !defs.length) return;
+      rows.push({ kind: 'group', step: group.step, title: group.title });
+      defs.forEach(def => {
+        const raw = v[def.key];
+        const formatted = def.fmt ? def.fmt(raw) : (raw || '');
+        const empty = !formatted;
+        rows.push({
+          kind: 'field', def, raw,
+          value: formatted,
+          sub: def.sub ? def.sub(raw) : '',
+          empty, type: def.type,
+          status: empty ? (def.required ? 'missing' : 'optional') : 'filled',
+          step: def.step,
+        });
+      });
+    });
+
+    rows.push({
+      kind: 'field',
+      def: { key: 'avatar', label: 'Profile photo', required: false, icon: 'photo', multiline: true },
+      raw: draft.avatarUrl || '',
+      value: draft.avatarUrl ? 'Uploaded' : '',
+      sub: draft.avatarUrl ? 'Shown on your storefront' : '',
+      empty: !draft.avatarUrl,
+      type: 'file',
+      status: draft.avatarUrl ? 'filled' : 'optional',
+      step: 6,
+    });
+
+    return rows;
+  };
+
+  const renderTable = () => {
+    const body = $('#rv-fields-body'); if (!body) return;
+
+    const q = state.query.trim().toLowerCase();
+    const filtered = state.rows.filter(row => {
+      if (row.kind === 'group') return true;
+      if (state.filter === 'filled' && row.status !== 'filled') return false;
+      if (state.filter === 'empty'  && row.status !== 'missing') return false;
+      if (q) {
+        const hay = `${row.def.label} ${row.def.key} ${row.value} ${row.sub}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const cleaned = filtered.filter((r, idx) => {
+      if (r.kind === 'group') {
+        for (let i = idx + 1; i < filtered.length; i++) {
+          if (filtered[i].kind === 'group') break;
+          if (filtered[i].step === r.step) return true;
+        }
+        return false;
+      }
+      return true;
+    });
+
+    if (!cleaned.length) {
+      body.innerHTML = `
+        <tr><td colspan="5" class="rv-table__empty">
+          ${icon('search')}
+          <div class="rv-table__empty-title">No fields match</div>
+          <div class="rv-table__empty-hint">Try a different search or filter.</div>
+        </td></tr>`;
+      return;
+    }
+
+    const groupCounts = {};
+    cleaned.forEach(r => { if (r.kind === 'field') groupCounts[r.step] = (groupCounts[r.step] || 0) + 1; });
+
+    body.innerHTML = cleaned.map(r => {
+      if (r.kind === 'group') {
+        return `<tr class="rv-group"><td colspan="5">
+          <div class="rv-group__inner">
+            <span class="rv-group__num">${r.step + 1}</span>
+            <span>${escapeHtml(r.title)}</span>
+            <span class="rv-group__count">${groupCounts[r.step] || 0} field${(groupCounts[r.step] || 0) === 1 ? '' : 's'}</span>
+          </div>
+        </td></tr>`;
+      }
+
+      const def = r.def;
+      const empty = r.empty;
+      const rawDisplay = state.raw && r.raw != null
+        ? (typeof r.raw === 'object' ? JSON.stringify(r.raw) : String(r.raw))
+        : '';
+      const valText = empty ? 'Not set' : r.value;
+      const multiClass = def.multiline ? ' rv-val__text--multi' : '';
+      const maskClass  = def.masked && !empty ? ' rv-val__text--mask' : '';
+      const expanded   = state.expanded.has(def.key);
+
+      const expandBtn = def.multiline && !empty && String(r.value).length > 80
+        ? expanded
+          ? `<button class="rv-val__expand" type="button" data-collapse="${escapeHtml(def.key)}">Less</button>`
+          : `<button class="rv-val__expand" type="button" data-expand="${escapeHtml(def.key)}">More</button>`
+        : '';
+
+      const copyValue = empty ? '' : (state.raw ? rawDisplay : r.value);
+      const copyBtn = !empty
+        ? `<button class="rv-val__copy" type="button" data-copy="${escapeHtml(copyValue)}"
+             aria-label="Copy value" title="Copy value">${icon('copy')}</button>`
+        : '';
+
+      const statusMap = {
+        filled:   { cls: 'rv-status--ok',    icon: 'check', text: 'Filled' },
+        missing:  { cls: 'rv-status--err',   icon: 'alert', text: 'Missing' },
+        optional: { cls: 'rv-status--muted', icon: 'alert', text: 'Optional' },
+      };
+      const st = statusMap[r.status];
+
+      return `
+        <tr class="rv-row">
+          <td class="rv-cell-field">
+            <div class="rv-field">
+              <span class="rv-field__icon" aria-hidden="true">${icon(def.icon || 'file-text')}</span>
+              <span class="rv-field__body">
+                <span class="rv-field__label">${escapeHtml(def.label)}${def.required ? '<span class="rv-field__req">*</span>' : ''}</span>
+                <code class="rv-field__key">${escapeHtml(def.key)}</code>
+              </span>
+            </div>
+          </td>
+          <td class="rv-cell-val">
+            <div class="rv-val">
+              <span class="rv-val__text${multiClass}${maskClass}"
+                ${empty ? ' data-empty="true"' : ''}
+                ${def.multiline && expanded ? ' data-expanded="true"' : ''}>${escapeHtml(valText)}</span>
+              ${expandBtn}
+              ${copyBtn}
+            </div>
+            ${r.sub ? `<span class="rv-val__sub">${escapeHtml(r.sub)}</span>` : ''}
+            ${state.raw && rawDisplay && rawDisplay !== r.value
+              ? `<span class="rv-val__sub">raw: ${escapeHtml(rawDisplay)}</span>` : ''}
+          </td>
+          <td class="rv-cell-type">
+            <span class="rv-type rv-type--${escapeHtml(r.type)}">${escapeHtml(r.type)}</span>
+          </td>
+          <td class="rv-cell-status">
+            <span class="rv-status ${st.cls}">${icon(st.icon)}${st.text}</span>
+          </td>
+          <td class="rv-cell-action">
+            <button class="rv-edit" type="button" data-edit-step="${r.step}">
+              ${icon('edit')} Step ${r.step + 1}
+            </button>
+          </td>
+        </tr>`;
+    }).join('');
+
+    $$('[data-expand]', body).forEach(btn => btn.addEventListener('click', () => {
+      state.expanded.add(btn.dataset.expand); renderTable();
+    }));
+    $$('[data-collapse]', body).forEach(btn => btn.addEventListener('click', () => {
+      state.expanded.delete(btn.dataset.collapse); renderTable();
+    }));
+    $$('[data-copy]', body).forEach(btn => btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.setAttribute('data-copied', 'true');
+        btn.innerHTML = icon('check');
+        toast('Copied to clipboard');
+        setTimeout(() => { btn.removeAttribute('data-copied'); btn.innerHTML = icon('copy'); }, 1500);
+      } catch { toast('Copy failed', 'err'); }
+    }));
+    $$('[data-edit-step]', body).forEach(btn =>
+      btn.addEventListener('click', () => navigateToStep(Number(btn.dataset.editStep))));
+  };
+
+  const updateCounts = () => {
+    const fields   = state.rows.filter(r => r.kind === 'field');
+    const filled   = fields.filter(r => r.status === 'filled').length;
+    const missing  = fields.filter(r => r.status === 'missing').length;
+    const optional = fields.filter(r => r.status === 'optional').length;
+
+    const setCount = (k, v) => { const el = $(`[data-count="${k}"]`); if (el) el.textContent = v; };
+    setCount('all', fields.length);
+    setCount('filled', filled);
+    setCount('empty', missing);
+
+    const badge = $('#rv-fields-count'); if (badge) badge.textContent = `${fields.length} fields`;
+    const foot  = $('#rv-fields-foot-text');
+    if (foot) foot.innerHTML = `<strong>${filled}</strong> filled · <strong>${missing}</strong> missing · <strong>${optional}</strong> optional`;
+  };
+
+  /* 12. TABLE CONTROLS */
+  const wireFilters = () => {
+    $$('.rv-filter').forEach(btn => btn.addEventListener('click', () => {
+      $$('.rv-filter').forEach(b => { b.dataset.active = 'false'; b.setAttribute('aria-selected', 'false'); });
+      btn.dataset.active = 'true';
+      btn.setAttribute('aria-selected', 'true');
+      state.filter = btn.dataset.filter;
+      renderTable();
+    }));
+  };
+
+  const wireSearch = () => {
+    const input = $('#rv-search-input'), clear = $('#rv-search-clear');
+    if (!input) return;
+    input.addEventListener('input', () => {
+      state.query = input.value;
+      if (clear) clear.hidden = !input.value;
+      renderTable();
+    });
+    clear?.addEventListener('click', () => {
+      input.value = ''; state.query = ''; clear.hidden = true;
+      renderTable(); input.focus();
+    });
+  };
+
+  const wireRawToggle = () => {
+    const btn = $('#rv-toggle-raw');
+    btn?.addEventListener('click', () => {
+      state.raw = !state.raw;
+      btn.dataset.on = String(state.raw);
+      renderTable();
+    });
+  };
+
+  /* 13. NAVIGATION */
+  const wireEditButtons = (scope = document) => {
+    $$('[data-edit-step]', scope).forEach(btn => {
+      if (btn._wired) return; btn._wired = true;
+      btn.addEventListener('click', () => navigateToStep(Number(btn.dataset.editStep)));
+    });
+  };
+
+  const navigateToStep = (step) => {
+    if (isNaN(step)) return;
+    try {
+      const raw = safeJSON(localStorage.getItem(CONFIG.storageKey), null);
+      if (raw && typeof raw === 'object') {
+        raw.step = step;
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(raw));
+      }
+    } catch {}
+    window.top.location.href = CONFIG.wizardFile;
+  };
+
+  /* 14. PUBLISH */
+  const publish = () => {
+    const draft = state.draft;
+    if (!draft) { toast('No draft to publish', 'err'); return; }
+    const { ready, checks } = checkReadiness(draft);
+    if (!ready) {
+      const missing = checks.filter(c => !c.ok).map(c => c.title);
+      toast(`Complete: ${missing.slice(0, 2).join(', ')}${missing.length > 2 ? ` +${missing.length - 2} more` : ''}`, 'err');
+      return;
+    }
+
+    const btn = $('#rv-publish');
+    if (btn) { btn.disabled = true; btn.classList.add('rv-btn--loading'); }
+
+    setTimeout(() => {
+      const handle = (draft.values?.handle || 'retailer').replace(/^@/, '');
+      const ref = 'RET-' + String(Math.floor(1000 + Math.random() * 9000));
+      try {
+        const raw = safeJSON(localStorage.getItem(CONFIG.storageKey), null);
+        if (raw) {
+          raw.published = true; raw.reference = ref;
+          localStorage.setItem(CONFIG.storageKey, JSON.stringify(raw));
+        }
+      } catch {}
+      toast(`Shop created · campushub.gh/shop/${handle}`);
+      if (btn) { btn.disabled = false; btn.classList.remove('rv-btn--loading'); }
+    }, 800);
+  };
+
+  /* 15. BOOT */
+  const boot = () => {
+    const draft = loadDraft();
+    if (!draft) { console.warn('No retailer draft found.'); return; }
+    state.draft = draft;
+
+    renderProfile(draft);
+    renderHero(draft);
+    renderAccount(draft);
+    renderReadiness(draft);
+
+    state.rows = buildRows(draft);
+    updateCounts();
+    wireFilters();
+    wireSearch();
+    wireRawToggle();
+    renderTable();
+
+    wireEditButtons(document);
+    $('#rv-back')?.addEventListener('click', () => {
+      const raw = safeJSON(localStorage.getItem(CONFIG.storageKey), null);
+      if (raw && typeof raw === 'object') { raw.step = 6; localStorage.setItem(CONFIG.storageKey, JSON.stringify(raw)); }
+      window.top.location.href = CONFIG.wizardFile;
+    });
+    $('#rv-edit-all')?.addEventListener('click', () => navigateToStep(0));
+    $('#rv-publish')?.addEventListener('click', publish);
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        publish();
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

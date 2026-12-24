@@ -19,18 +19,18 @@
   }));
   const toast = message => { const el = document.getElementById('toast'); if (!el) return; el.textContent = message; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2400); };
   const login = document.getElementById('loginForm');
-  login?.addEventListener('submit', event => { event.preventDefault(); const error = document.getElementById('loginError'); error.classList.remove('show'); if (!login.reportValidity()) return; toast('Sign in details received. Connect account authentication to continue.'); });
+  login?.addEventListener('submit', event => { event.preventDefault(); toast('Sign in details received. Connect account authentication to continue.'); });
   const forgot = document.getElementById('forgotForm');
-  forgot?.addEventListener('submit', event => { event.preventDefault(); const error = document.getElementById('forgotError'); error.classList.remove('show'); if (!forgot.reportValidity()) return; sessionStorage.setItem('campushub.auth.phone', document.getElementById('phone-f').value.trim()); location.href = `verify-otp.html?role=${role}&flow=reset`; });
+  forgot?.addEventListener('submit', event => { event.preventDefault(); sessionStorage.setItem('campushub.auth.phone', document.getElementById('phone-f').value.trim()); location.href = `verify-otp.html?role=${role}&flow=reset`; });
   const otpForm = document.getElementById('otpForm');
   if (otpForm) {
     const boxes = [...otpForm.querySelectorAll('.otp-box')];
     boxes.forEach((box, index) => {
-      box.addEventListener('input', () => { box.value = box.value.replace(/\D/g, '').slice(-1); if (box.value && boxes[index + 1]) boxes[index + 1].focus(); });
+      box.addEventListener('input', () => { if (box.value && boxes[index + 1]) boxes[index + 1].focus(); });
       box.addEventListener('keydown', event => { if (event.key === 'Backspace' && !box.value && boxes[index - 1]) boxes[index - 1].focus(); });
-      box.addEventListener('paste', event => { const digits = event.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6); if (digits) { event.preventDefault(); digits.split('').forEach((digit, i) => { if (boxes[i]) boxes[i].value = digit; }); boxes[Math.min(digits.length, 5)].focus(); } });
+      box.addEventListener('paste', event => { const text = event.clipboardData.getData('text').slice(0, 6); if (text) { event.preventDefault(); text.split('').forEach((character, i) => { if (boxes[i]) boxes[i].value = character; }); boxes[Math.min(text.length, 5)].focus(); } });
     });
-    otpForm.addEventListener('submit', event => { event.preventDefault(); const code = boxes.map(box => box.value).join(''); const error = document.getElementById('otpError'); error.classList.toggle('show', code.length !== 6); if (code.length === 6) toast('Code entered. Connect OTP verification to continue.'); });
+    otpForm.addEventListener('submit', event => { event.preventDefault(); toast('Code entered. Connect OTP verification to continue.'); });
   }
   const flow = params.get('flow');
   const heading = document.getElementById('otpHeading');

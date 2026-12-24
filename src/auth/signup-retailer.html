@@ -103,12 +103,6 @@
     .ch-field__label .req{color:var(--blue);font-weight:700}
     .ch-field__label .opt{color:var(--ink-3);font-weight:400;font-size:11px}
     .ch-field__hint{font-size:11.5px;color:var(--ink-3);line-height:1.4}
-    .ch-field__error{font-size:12px;color:var(--err);font-weight:500;display:none;align-items:center;gap:5px;margin-top:2px}
-    .ch-field__error svg{width:13px;height:13px;flex-shrink:0}
-    .ch-field[data-invalid="true"] .ch-field__error{display:flex}
-    .ch-field[data-invalid="true"] .ch-input,
-    .ch-field[data-invalid="true"] .ch-textarea,
-    .ch-field[data-invalid="true"] .ch-select{border-color:var(--err);background:var(--err-50)}
 
     .ch-input{
       width:100%;height:50px;padding:0 16px;font-size:15px;font-weight:500;
@@ -314,7 +308,6 @@
           <div class="ch-name-grid__last"><label class="ch-field__label" for="wz-lastName">Last name <span class="req">*</span></label><input class="ch-input" id="wz-lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Mensah"></div>
         </div>
         <input id="wz-fullName" name="fullName" type="hidden">
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="12.01"/></svg> Enter your first, middle, and last name to continue.</span>
       </div>
     </section>
 
@@ -327,20 +320,19 @@
         <label class="ch-field__label" for="wz-phone">Phone number <span class="req">*</span></label>
         <div class="ch-input-wrap">
           <span class="ch-prefix">+233</span>
-          <input class="ch-input" id="wz-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="24 111 2233" maxlength="11">
+          <input class="ch-input" id="wz-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="24 111 2233">
         </div>
         <span class="ch-field__hint">9 digits after +233. Digits only.</span>
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a valid 9-digit phone number.</span>
       </div>
       <div style="margin-top:12px">
         <div class="ch-field__label" style="margin-bottom:6px">Verification code</div>
         <div class="ch-otp" id="wz-otp">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
-          <input class="ch-otp__input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 1" autocomplete="one-time-code">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 2">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 3">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 4">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 5">
+          <input class="ch-otp__input" type="text" inputmode="numeric" aria-label="Digit 6">
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <button class="ch-btn ch-btn--ghost ch-btn--sm" type="button" id="wz-resend">Resend code</button>
@@ -366,7 +358,6 @@
           <option>Accra Technical University</option>
           <option>Other</option>
         </select>
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Choose your campus to continue.</span>
       </div>
     </section>
 
@@ -374,12 +365,11 @@
     <section class="ch-panel" data-panel="3">
       <div class="ch-eyebrow">Secure your account</div>
       <h1 class="ch-q">Choose a password</h1>
-      <p class="ch-hint">At least 8 characters, with a number. You'll use this every time you log in.</p>
+      <p class="ch-hint">Choose a password for your account.</p>
       <div class="ch-field" data-field="password">
         <label class="ch-field__label" for="wz-password">Password <span class="req">*</span></label>
-        <input class="ch-input" id="wz-password" name="password" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8">
-        <span class="ch-field__hint" id="wz-pw-strength">Use 8+ characters with at least one number.</span>
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Password must be 8+ characters and include a number.</span>
+        <input class="ch-input" id="wz-password" name="password" type="password" autocomplete="new-password" placeholder="••••••••">
+
       </div>
     </section>
 
@@ -392,13 +382,12 @@
         <label class="ch-field__label" for="wz-handle">Handle <span class="req">*</span></label>
         <div class="ch-input-wrap">
           <span class="ch-prefix">@</span>
-          <input class="ch-input" id="wz-handle" name="handle" type="text" placeholder="ama" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <input class="ch-input" id="wz-handle" name="handle" type="text" placeholder="ama" autocomplete="off" autocapitalize="none" spellcheck="false">
         </div>
         <div class="handle-preview" id="wz-handle-preview" data-ok="false">
           <span>campushub.gh/shop/<strong id="wz-handle-preview-val">yourhandle</strong></span>
           <span class="handle-preview__status" id="wz-handle-status">3–20 lowercase letters, numbers, or underscores</span>
         </div>
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Pick a handle to continue.</span>
       </div>
     </section>
 
@@ -409,14 +398,12 @@
       <p class="ch-hint">This is what buyers see at the top of your store page. Make it feel like a real shop.</p>
       <div class="ch-field" data-field="displayName">
         <label class="ch-field__label" for="wz-displayName">Display name <span class="req">*</span></label>
-        <input class="ch-input" id="wz-displayName" name="displayName" type="text" placeholder="Ama's Shop" maxlength="40">
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Enter a display name.</span>
+        <input class="ch-input" id="wz-displayName" name="displayName" type="text" placeholder="Ama's Shop">
       </div>
       <div class="ch-field" data-field="bio">
         <label class="ch-field__label" for="wz-bio">Short bio <span class="req">*</span></label>
-        <textarea class="ch-textarea" id="wz-bio" name="bio" maxlength="160" placeholder="Fast delivery to all KNUST halls. Phones, accessories, and hostel essentials."></textarea>
+        <textarea class="ch-textarea" id="wz-bio" name="bio" placeholder="Fast delivery to all KNUST halls. Phones, accessories, and hostel essentials."></textarea>
         <span class="ch-field__hint"><span id="wz-bio-count">0</span> / 160 characters</span>
-        <span class="ch-field__error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Add a short bio (at least 10 characters).</span>
       </div>
       <div class="ch-field" data-field="hall">
         <label class="ch-field__label" for="wz-hall">Hall / residence <span class="opt">optional</span></label>
@@ -432,7 +419,7 @@
       <p class="ch-hint">A clear photo makes buyers trust your store more. It appears on your storefront and on every product you share.</p>
       <div class="ch-avatar-row">
         <div class="ch-avatar" id="wz-avatar" data-filled="false">
-          <input type="file" id="wz-avatar-input" accept="image/*" aria-label="Upload profile photo">
+          <input type="file" id="wz-avatar-input" aria-label="Upload profile photo">
           <div class="ch-avatar__placeholder">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
             <span>Add photo</span>
@@ -443,17 +430,16 @@
         </div>
         <div class="ch-avatar-row__body">
           <div class="ch-avatar-row__title">Your profile photo</div>
-          <div class="ch-avatar-row__hint">Optional, but recommended. JPG or PNG, up to 5 MB. A friendly face gets more clicks than a logo.</div>
+          <div class="ch-avatar-row__hint">Optional, but recommended. A friendly face gets more clicks than a logo.</div>
         </div>
       </div>
     </section>
 
     <!-- 7: REVIEW -->
     <section class="ch-panel" data-panel="7">
-      <div class="ch-eyebrow">One last look</div>
-      <h1 class="ch-q">Does everything look right?</h1>
-      <p class="ch-hint">Review your details below. You can go back and edit any step before creating your shop.</p>
-      <div class="ch-review" id="wz-review"></div>
+      <div class="ch-eyebrow">Storefront preview</div>
+      <h1 class="ch-q">Review your store</h1>
+      <p class="ch-hint">Your storefront preview is opening…</p>
     </section>
   </div>
 
@@ -502,8 +488,6 @@
   const $$ = (s, c = root) => [...c.querySelectorAll(s)];
 
   const STORAGE_KEY = 'campushub.retailer.signup.v1';
-  const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
-  const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
   /* ---------- UTILITIES ---------- */
   const escapeHtml = (s) => String(s ?? '')
@@ -540,21 +524,6 @@
     }
   };
   $('#ch-banner-close')?.addEventListener('click', () => banner.hide());
-
-  /* ---------- VALIDATORS ---------- */
-  const validators = {
-    fullName: () => ($('#wz-firstName')?.value.trim() && $('#wz-lastName')?.value.trim()) || 'Enter your first and last name.',
-    phone: v => /^\d{9}$/.test(v.replace(/\D/g, '')) || 'Enter a valid 9-digit phone number.',
-    campus: v => !!v || 'Choose your campus.',
-    password: v => (v.length >= 8 && /\d/.test(v)) || 'Use 8+ characters with at least one number.',
-    handle: v => {
-      const clean = v.trim().replace(/^@/, '').toLowerCase();
-      if (!/^[a-z0-9_]{3,20}$/.test(clean)) return 'Handle must be 3–20 lowercase letters, numbers, or underscores.';
-      return true;
-    },
-    displayName: v => v.trim().length >= 2 || 'Enter a display name.',
-    bio: v => v.trim().length >= 10 || 'Add a short bio (at least 10 characters).',
-  };
 
   /* ---------- PERSISTENCE ---------- */
   const store = {
@@ -602,16 +571,6 @@
   const wizard = {
     labels: ['Name','Verify','Campus','Password','Handle','Storefront','Photo','Review'],
     index: 0,
-    stepFields: [
-      ['fullName'],
-      ['phone'],
-      ['campus'],
-      ['password'],
-      ['handle'],
-      ['displayName','bio'],
-      [],
-      [],
-    ],
     init() {
       this.buildDots();
       $('#wz-next')?.addEventListener('click', () => this.next());
@@ -636,19 +595,6 @@
         if (t.tagName === 'BUTTON') return;
         e.preventDefault();
         this.next();
-      });
-
-      $$('input, select, textarea', root).forEach(el => {
-        if (el.type === 'file') return;
-        if (!el.name || !validators[el.name]) return;
-        el.addEventListener('blur', () => this.validateField(el));
-        el.addEventListener('input', () => {
-          const field = el.closest('.ch-field');
-          if (field && field.dataset.invalid === 'true' && validators[el.name]) {
-            const res = validators[el.name](el.value);
-            if (res === true) field.dataset.invalid = 'false';
-          }
-        });
       });
 
       const restored = store.load();
@@ -716,42 +662,10 @@
       }
       store.save();
     },
-    validateField(el) {
-      if (!el.name || !validators[el.name]) return true;
-      const field = el.closest('.ch-field');
-      const res = validators[el.name](el.value);
-      const valid = res === true;
-      if (field) field.dataset.invalid = String(!valid);
-      return valid;
-    },
-    validateStep(i) {
-      const fields = this.stepFields[i] || [];
-      let ok = true;
-      fields.forEach(name => {
-        const el = root.querySelector(`[name="${name}"]`);
-        if (!el) return;
-        if (!this.validateField(el)) ok = false;
-      });
-      if (i === 1) {
-        const otpFilled = $$('#wz-otp .ch-otp__input').every(inp => inp.value.trim());
-        if (!otpFilled) {
-          ok = false;
-          toast('Enter all 6 verification digits', 'err');
-        }
-      }
-      return ok;
-    },
     next() {
       const i = this.index;
       if (i === this.labels.length - 1) {
         this.finish();
-        return;
-      }
-      if (!this.validateStep(i)) {
-        const active = root.querySelector(`.ch-panel[data-panel="${i}"]`);
-        const bad = active?.querySelector('.ch-field[data-invalid="true"] input, .ch-field[data-invalid="true"] select, .ch-field[data-invalid="true"] textarea');
-        bad?.focus();
-        toast('Please complete this step', 'err');
         return;
       }
       this.index++;
@@ -761,14 +675,6 @@
       if (this.index > 0) { this.index--; this.render(); }
     },
     finish() {
-      for (let i = 0; i < this.labels.length - 1; i++) {
-        if (!this.validateStep(i)) {
-          this.index = i;
-          this.render();
-          toast(`Fix step ${i + 1}: ${this.labels[i]}`, 'err');
-          return;
-        }
-      }
       const btn = $('#wz-next');
       if (btn) { btn.disabled = true; btn.classList.add('ch-btn--loading'); }
       setTimeout(() => {
@@ -796,33 +702,8 @@
       ).join('');
     },
     renderReview() {
-      const wrap = $('#wz-review'); if (!wrap) return;
-      const handle = ($('#wz-handle')?.value || '').trim().replace(/^@/, '').toLowerCase();
-      const rows = [
-        { step: 0, key: 'Full name', val: $('#wz-fullName')?.value.trim() || '' },
-        { step: 1, key: 'Phone', val: $('#wz-phone')?.value ? '+233 ' + $('#wz-phone').value : '' },
-        { step: 2, key: 'Campus', val: $('#wz-campus')?.value || '' },
-        { step: 3, key: 'Password', val: $('#wz-password')?.value ? '••••••••' : '' },
-        { step: 4, key: 'Handle', val: handle ? '@' + handle : '' },
-        { step: 5, key: 'Display name', val: $('#wz-displayName')?.value.trim() || '' },
-        { step: 5, key: 'Bio', val: $('#wz-bio')?.value.trim() || '' },
-        { step: 5, key: 'Hall', val: $('#wz-hall')?.value.trim() || '' },
-        { step: 6, key: 'Photo', val: avatar.filled ? 'Uploaded' : '' },
-      ];
-      wrap.innerHTML = rows.map(({ step, key, val }) => `
-        <div class="ch-review__row">
-          <span class="ch-review__key">${escapeHtml(key)}</span>
-          <span class="ch-review__val"${val ? '' : ' data-empty="true"'}>${escapeHtml(val || 'Not set')}</span>
-          <button class="ch-review__edit" type="button" data-edit-step="${step}">Edit</button>
-        </div>
-      `).join('');
-
-      $$('.ch-review__edit', wrap).forEach(btn => {
-        btn.addEventListener('click', () => {
-          const s = Number(btn.dataset.editStep);
-          if (!isNaN(s)) { wizard.index = s; wizard.render(); }
-        });
-      });
+      store.save();
+      window.location.href = `retailer-preview.html?draft=${Date.now()}`;
     },
     restart() {
       if (!confirm('Clear all answers and start over?')) return;
@@ -830,7 +711,6 @@
         if (el.type === 'file') return;
         el.value = '';
       });
-      $$('.ch-field', root).forEach(f => delete f.dataset.invalid);
       $$('.ch-otp__input', root).forEach(i => delete i.dataset.filled);
       avatar.clear();
       store.clear();
@@ -859,39 +739,13 @@
       if (!input || !preview || !valEl || !status) return;
       const raw = input.value.trim().replace(/^@/, '').toLowerCase();
       valEl.textContent = raw || 'yourhandle';
-      if (!raw) {
-        preview.dataset.ok = 'false';
-        status.textContent = '3–20 lowercase letters, numbers, or underscores';
-        status.style.color = '';
-        return;
-      }
-      const valid = /^[a-z0-9_]{3,20}$/.test(raw);
-      preview.dataset.ok = String(valid);
-      if (valid) {
-        status.textContent = 'Available ✓';
-        status.style.color = 'var(--ok-dark)';
-      } else if (raw.length < 3) {
-        status.textContent = 'Too short (min 3)';
-        status.style.color = 'var(--err)';
-      } else if (raw.length > 20) {
-        status.textContent = 'Too long (max 20)';
-        status.style.color = 'var(--err)';
-      } else {
-        status.textContent = 'Only a–z, 0–9, _';
-        status.style.color = 'var(--err)';
-      }
+      preview.dataset.ok = 'true';
+      status.textContent = '';
     },
     init() {
       const input = $('#wz-handle');
       if (!input) return;
       input.addEventListener('input', () => {
-        // Normalize: lowercase, strip invalid chars, no leading @
-        const cleaned = input.value.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20);
-        if (input.value !== cleaned) {
-          const pos = input.selectionStart;
-          input.value = cleaned;
-          try { input.setSelectionRange(pos, pos); } catch {}
-        }
         this.update();
       });
       this.update();
@@ -904,7 +758,6 @@
       const inputs = $$('#wz-otp .ch-otp__input', root);
       inputs.forEach((inp, i) => {
         inp.addEventListener('input', () => {
-          inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
           inp.dataset.filled = String(!!inp.value);
           if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
         });
@@ -915,7 +768,7 @@
         });
         inp.addEventListener('paste', (e) => {
           e.preventDefault();
-          const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+          const text = (e.clipboardData || window.clipboardData).getData('text');
           if (!text) return;
           const digits = text.slice(0, inputs.length).split('');
           digits.forEach((d, di) => {
@@ -929,20 +782,12 @@
         });
       });
       $('#wz-resend')?.addEventListener('click', () => this.resend());
-      $('#wz-phone')?.addEventListener('input', (e) => {
-        const digits = e.target.value.replace(/\D/g, '').slice(0, 9);
-        const formatted = digits.length > 5 ? `${digits.slice(0,2)} ${digits.slice(2,5)} ${digits.slice(5)}`
-          : digits.length > 2 ? `${digits.slice(0,2)} ${digits.slice(2)}`
-          : digits;
-        e.target.value = formatted;
-      });
     },
     resend() {
       const btn = $('#wz-resend'), hint = $('#wz-resend-hint');
       if (!btn) return;
       btn.disabled = true;
-      const phone = $('#wz-phone')?.value.replace(/\D/g, '') || '';
-      toast(phone.length === 9 ? `Code sent to +233 ${phone.slice(0,2)} ${phone.slice(2,5)} ${phone.slice(5)}` : 'Enter a phone number first');
+      toast('A new code has been requested.');
       let sec = 30;
       if (hint) { hint.hidden = false; hint.textContent = `Resend in ${sec}s`; }
       const timer = setInterval(() => {
@@ -965,8 +810,6 @@
       if (!wrap || !input) return;
       input.addEventListener('change', () => {
         const file = input.files?.[0]; if (!file) return;
-        if (!ALLOWED_TYPES.includes(file.type)) { toast('Unsupported image type', 'err'); input.value = ''; return; }
-        if (file.size > MAX_AVATAR_BYTES) { toast('Image is over 5 MB', 'err'); input.value = ''; return; }
         const url = URL.createObjectURL(file);
         let img = wrap.querySelector('.ch-avatar__img');
         if (!img) { img = document.createElement('img'); img.className = 'ch-avatar__img'; img.alt = ''; wrap.prepend(img); }
@@ -990,25 +833,6 @@
       wrap.querySelector('.ch-avatar__img')?.remove();
       if (input) input.value = '';
       this.filled = false;
-    }
-  };
-
-  /* ---------- PASSWORD STRENGTH ---------- */
-  const pwStrength = {
-    init() {
-      const input = $('#wz-password'), hint = $('#wz-pw-strength');
-      if (!input || !hint) return;
-      input.addEventListener('input', () => {
-        const v = input.value;
-        if (!v) { hint.textContent = 'Use 8+ characters with at least one number.'; hint.style.color = ''; return; }
-        const hasLen = v.length >= 8;
-        const hasNum = /\d/.test(v);
-        const hasLetter = /[a-zA-Z]/.test(v);
-        const hasSpecial = /[^a-zA-Z0-9]/.test(v);
-        if (hasLen && hasNum && hasLetter && hasSpecial) { hint.textContent = 'Strong password'; hint.style.color = 'var(--ok)'; }
-        else if (hasLen && hasNum && hasLetter) { hint.textContent = 'Good password'; hint.style.color = 'var(--blue-dark)'; }
-        else { hint.textContent = 'Weak — add ' + (!hasLen ? 'more characters' : '') + (!hasNum ? (hasLen ? '' : ' and ') + 'a number' : ''); hint.style.color = 'var(--warn)'; }
-      });
     }
   };
 
@@ -1047,7 +871,6 @@
       handlePreview.init();
       otp.init();
       avatar.init();
-      pwStrength.init();
       bioCounter.init();
     } catch (err) {
       console.error('Retailer signup boot failed:', err);
